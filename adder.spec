@@ -1,0 +1,246 @@
+# Adder: vipers that never stop leave their bodies behind them in a pit; make the others run into one, slip through
+# the gaps, and be the last one in.
+#
+# Places are shares of the pit, across it (0 left, 1 right) and down it (0 top, 1 bottom). Lengths and speeds are shares
+# of its width. Headings are degrees clockwise from straight up.
+# you, second       the vipers people steer; a rival is one that steers itself
+# vipers            how many the round started with
+# hit wall          your viper runs into the pit's wall; "hit rival body", "hit own body", and "go through gap", of a
+#                   gap in a rival's body, the same way. "rival hits ..." is the first rival that is still in.
+# meet head on      you and that rival run into each other
+game Adder
+
+rule A game starts with you, three lives and one rival
+  then lives = 3
+  then score = 0
+  then round = 1
+  then people = 1
+  then vipers = 2
+  then you in = yes
+  then rival in = yes
+
+# ---- moving
+# There is no stopping and no way back: every second makes the pit smaller.
+
+rule A viper never stops, and crosses the pit in about five and a half seconds
+  given you across = 0.2
+  given you heading = 90
+  wait 2
+  then you across ~ 0.57
+  then you heading = 90
+
+rule Left and right curve it, half a turn in a second, and it keeps its new way
+  given you across = 0.5
+  given you heading = 90
+  when steer left | steer right = 0.25
+  wait 0.5
+  then you heading ~ 44 | 136
+
+rule The body stays where the viper has been, for the whole round
+  given you across = 0.2
+  given you heading = 90
+  wait 2
+  then body at start = yes
+
+# ---- gaps
+# A body is a wall with doors in it, and going through one pays.
+
+rule Every two and a half seconds a body has a gap
+  given you across = 0.1
+  given you heading = 90
+  wait 2.4
+  then gaps in you = 0
+  wait 0.5
+  then gaps in you = 1
+  then gap length ~ 0.043
+
+rule A gap lets a viper through, pays once, and stays open
+  when go through gap
+  then you in = yes
+  then score = 50
+  when go through gap again
+  then you in = yes
+  then score = 50
+
+rule A rival is paid for a gap too
+  when rival goes through gap
+  then rival in = yes
+  then rival score = 50
+  then score = 0
+
+# ---- going out
+# Making others run into you pays; running into them pays them.
+
+rule A wall or any body puts a viper out
+  when hit wall | hit own body | hit rival body
+  then you in = no
+  then lives = 2
+  then score = 0
+
+rule A viper that runs into another body pays its owner a hundred
+  given round = 2
+  when hit wall | hit own body | hit rival body
+  then rival score = 0 | 0 | 100
+
+rule You are paid the same when a rival runs into you
+  given round = 2
+  when rival hits wall | rival hits own body | rival hits your body
+  then rivals in = 1
+  then score = 0 | 0 | 100
+  then you in = yes
+
+rule Two heads that meet are both out, and both paid
+  when meet head on
+  then you in = no
+  then rival in = no
+  then score = 100
+  then rival score = 100
+  then lives = 2
+
+rule A viper that is out leaves its body
+  given round = 2
+  when rival hits wall
+  then rival body stays = yes
+
+rule A person who outlasts a rival keeps the life
+  given round = 2
+  when rival hits wall
+  when hit wall
+  then you in = no
+  then lives = 3
+
+# ---- rounds
+# Every round has one more rival, until the pit is full.
+
+rule The last viper in wins the round
+  given round = 1 | 3
+  when rival hits wall
+  then round over = yes | no
+  then score = 250 | 0
+
+rule A round ends when the last person is out, however many rivals are left
+  given round = 3
+  when hit wall
+  then rivals in = 3
+  then round over = yes
+
+rule The next round starts two seconds later, with one more rival and an empty pit
+  when go through gap
+  when rival hits wall
+  wait 1.9
+  then round = 1
+  wait 0.2
+  then round = 2
+  then round over = no
+  then vipers = 3
+  then you in = yes
+  then rivals in = 2
+  then score = 300
+  then gaps = 0
+
+rule Everyone starts apart, clear of the walls, and with room ahead
+  given round = 1 | 6
+  then nearest head >= 0.09
+  then nearest wall >= 0.09
+  wait 0.6
+  then you in = yes
+
+rule A rival turns away from a wall
+  given round = 3
+  when rival faces wall
+  wait 2
+  then rival in = yes
+
+rule The first rounds' rivals see less far ahead
+  given round = 1 | 2 | 3
+  when rival faces wall
+  when rival turns
+  then rival from wall >= 0.02 | 0.03 | 0.08
+  then rival from wall <= 0.075 | 0.105 | 0.16
+
+# ---- two people
+# A friend can step in at any time, and neither has to wait for long.
+
+rule A second person takes the first rival's place at any time, with three lives
+  when second press
+  then people = 2
+  then vipers = 2
+  then second lives = 3
+  then second in = yes
+  then rivals in = 0
+
+rule If the first rival is out, the second person has its place from the next round
+  given round = 2
+  when rival hits wall
+  when second press
+  then second in = no
+  when hit wall
+  wait 2.1
+  then people = 2
+  then second in = yes
+
+rule Someone who joins between rounds starts with the next one
+  when rival hits wall
+  when second press
+  then people = 1
+  wait 2.2
+  then people = 2
+  then second lives = 3
+
+rule The second viper steers like the first
+  when second press
+  given second heading = 90
+  when second steers right = 0.25
+  then second heading ~ 136
+
+rule The round goes on while a person is in
+  given round = 3
+  when second press
+  when hit wall
+  then lives = 2
+  then round over = no
+
+rule A person without lives sits out while the other plays on
+  when second press
+  given lives = 1
+  when hit wall
+  then lives = 0
+  then second score = 250
+  then game over = no
+  wait 2.1
+  then round = 2
+  then you in = no
+  then second in = yes
+  then vipers = 2
+
+# ---- the end
+# The game lasts as long as someone has a life.
+
+rule The game is over when no person has a life left
+  given lives = 1
+  when hit wall
+  then game over = yes
+
+rule After two seconds a press starts another game
+  given round = 2
+  given lives = 1
+  when hit rival body
+  wait 1.8
+  when press
+  then game over = yes
+  wait 0.3
+  when press
+  then game over = no
+  then lives = 3
+  then score = 0
+  then round = 1
+  then vipers = 2
+
+# ---- round by round
+# The pit fills up, and a gap is worth more the fuller it is.
+
+rule What each round brings
+  given round =        1 |   2 |   3 |   4 |   5 |   6 |  12
+  then vipers =        2 |   3 |   4 |   5 |   6 |   6 |   6
+  when go through gap
+  then score =        50 | 100 | 150 | 200 | 250 | 300 | 600
