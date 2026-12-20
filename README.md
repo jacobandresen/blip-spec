@@ -75,3 +75,7 @@ steps: a scene can show its map and then play on it.
 
 A version must know every fact and act in the file: one it does not know fails the rule. Where a word is not plain, a
 comment in the spec says what it means.
+
+## Licence
+
+[MIT](LICENSE).
