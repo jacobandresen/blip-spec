@@ -89,6 +89,28 @@ rule The run multiplies every foe too
   when shoot foe = 0.5
   then score = 100 | 200 | 300 | 400 | 400
 
+rule Every third whole swirl in a row brings a shooting star
+  given whole swirls in a row = 0 | 1 | 2 | 4 | 5
+  when shoot whole swirl = 0.5
+  then star = no | no | yes | no | yes
+
+rule A star caught pays two thousand for every three in the run, up to eight, and fills the cannon
+  given whole swirls in a row = 0 | 3 | 6 | 12 | 30
+  when catch star
+  then score = 2000 | 2000 | 4000 | 8000 | 8000
+  then cannon = 1
+  then star = no
+
+rule A star comes down on the far side of the ring, and waits there for two and a half seconds
+  given whole swirls in a row = 2
+  when shoot whole swirl = 0.5
+  wait 2
+  then hours to the star ~ 4.4
+  wait 2.5
+  then star = yes
+  wait 1.5
+  then star = no
+
 rule One foe that settles ends the run
   given whole swirls in a row = 4
   when swirl comes

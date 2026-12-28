@@ -141,6 +141,40 @@ rule Each popped monster drops a sweet, better for each one in the pop
   then sweets = 3
   then best sweet = 3
 
+rule Two monsters or more in one pop let a letter of BLIP go
+  when pop caught = 1 | 2 | 5
+  then letters afloat = 0 | 1 | 1
+
+rule Every room has a letter of its own, after twelve seconds
+  given dragon cannot be hurt
+  wait 11.8
+  then letters afloat = 0
+  wait 0.4
+  then letters afloat = 1
+
+rule A letter sinks through the other half of the room, waits on the floor, and is gone after some seventeen seconds
+  given dragon cannot be hurt
+  given tile = 20
+  given seconds gone = 20
+  when pop caught = 2
+  wait 10
+  then letters afloat = 1
+  wait 8
+  then letters afloat = 0
+
+rule A letter pays two thousand, and the whole word ten thousand more and a heart
+  given letters = 0 | 2 | 3
+  when catch letter
+  then score = 2000 | 2000 | 12000
+  then hearts = 5 | 5 | 6
+  then letters = 1 | 3 | 0
+
+rule The whole word turns every monster into a sweet
+  given walker ahead = 6
+  given letters = 3
+  when catch letter
+  then sweets = 1
+
 rule Sweets pay, and bring back the hat
   given hat = no
   when eat sweet = 1 | 2 | 3 | 4

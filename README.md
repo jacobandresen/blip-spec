@@ -17,12 +17,12 @@ reads a checkout beside its own. With `BLIP_SPEC=<absolute path>` either plays t
 
 ```sh
 cargo test --release -p kubo keeps_the_rules     # in blip
-make -C c64 rules-kubo                           # in breadbin; `rules` plays every game's
+make -C docs/play/studio rules-kubo              # in breadbin; `rules` plays every game's
 ```
 
 To change a rule: change it here, make Blip's test pass with `BLIP_SPEC` set to your checkout, tag a release and name it
 in Blip; then breadbin's. To add a game: write `<game>.spec`, then the test that connects its words to the code
-(`spec.rs` in the game's crate in blip, `c64/games/<game>/test/rules.c` in breadbin).
+(`spec.rs` in the game's crate in blip, `docs/play/studio/examples/<game>/test/rules.c` in breadbin).
 
 ## Format
 

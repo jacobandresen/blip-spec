@@ -267,6 +267,51 @@ rule Drake is the one Zenith cannot scare: hits two and a half times as hard, an
   when other's first trick lands
   then health = 91 | 0
 
+# ---- spirit
+# A gauge under the health. It fills by fighting well, and full it pays for the super. It is kept from round to round.
+
+rule A blow unlike the last fills the gauge, the same one again hardly does, and one at nothing empties it a little
+  given spirit = 50
+  given last blow was a low kick | last blow was a low punch | nobody near
+  when low punch
+  then spirit = 58 | 51 | 42
+
+rule A turned blow fills a quarter of it
+  given spirit = 0
+  when tap toward this long before the blow = 0.05
+  when other's high kick lands
+  then spirit = 25
+
+rule With a full gauge both buttons give the first trick at double strength, and it is empty again
+  given spirit = 50 | 100
+  when weak trick
+  then damage = 8 | 32
+  then spirit < 100
+
+rule A super cannot be stopped on its way out
+  given other is in the middle of a blow
+  given spirit = 100
+  when weak trick
+  then health = 100
+
+rule A super's bolt breaks an ordinary one and flies on
+  given spirit = 100
+  given other throws a bolt too
+  when weak trick
+  then damage = 32
+  then health = 100
+
+rule Whoever is thrown into the wall loses five more
+  given Kestrel
+  given other does nothing | other against the wall
+  when throw
+  then damage = 17 | 22
+
+rule Whoever an uppercut sends up can be hit once more on the way down
+  when uppercut and a low kick on the way down
+  then blows landed = 2
+  then other on the floor = yes
+
 # ---- the round
 # Two rounds win the fight. What you have left is worth points.
 
@@ -363,6 +408,23 @@ rule The thirteenth win is the ending
   when win the fight
   then is champion = yes
 
+rule Whoever gets there without going on meets their own shadow, and stays champion whoever wins
+  given fight = 13
+  when win the fight
+  wait 9
+  then fighting own shadow = yes
+  when win the fight | lose the fight
+  then is champion = yes
+  then fighting own shadow = no
+
+rule Whoever went on on the way there does not
+  given fight = 13
+  when lose the fight
+  when go on
+  when win the fight
+  wait 9
+  then is champion = yes
+
 # ---- between the fights
 
 rule After the third and sixth fights there are barrels to break for twenty seconds
@@ -392,6 +454,27 @@ rule A barrel is a thousand points, and all of them three thousand more and a hu
   when win the fight
   when break a barrel | break the last barrel with ten seconds left
   then points = 1000 | 5000
+
+rule After the ninth fight there is a car to wreck, in three parts that take nine light blows each
+  given fight = 9
+  when win the fight
+  then parts of the car = 3
+  when hit a barrel lightly = 8 | 9
+  then barrels broken = 0 | 1
+
+rule In survival it is one round each on one bar, and a round won gives some of it back
+  given survival
+  given health = 40
+  when win the fight
+  then has beaten = 1
+  then health > 40
+  then health < 100
+  then fighting next = yes
+
+rule In survival a lost round is the end
+  given survival
+  when lose the fight
+  then game is over = yes
 
 rule In training every trick and the combo are done once, and then the ladder begins
   given training

@@ -131,6 +131,16 @@ rule A crystal pays five hundred, whatever the hits in a row
   then score = 500
   then crystals = 0
 
+rule Each crystal after the first pays five hundred more, up to two thousand, until one is let fade
+  when fly through crystal = 1 | 2 | 4 | 5
+  then score = 500 | 1500 | 5000 | 7000
+
+rule A crystal let fade starts the count again
+  when fly through crystal = 2
+  when crystal fades
+  when fly through crystal
+  then score = 2000
+
 rule A crystal is there for seven seconds
   given crystals = 1
   wait 6.9

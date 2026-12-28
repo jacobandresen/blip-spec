@@ -142,6 +142,17 @@ rule A hit starts the count again
   when a round hits
   then kills in a row = 0
 
+rule Every fifteen kills without a hit win a medal, which comes down on the far side
+  given kills in a row = 13 | 14 | 29
+  when shoot down fighter
+  wait 0.1
+  then medal = no | yes | yes
+
+rule A medal caught pays a hundred, times the square of the kills' worth, times the level
+  given kills in a row = 14 | 29 | 0
+  when catch medal
+  then score = 900 | 3600 | 100
+
 rule A whole formation pays fifty more for each plane in it
   when shoot down formation = 2 | 3 | 4 | 5
   then score = 140 | 210 | 280 | 350

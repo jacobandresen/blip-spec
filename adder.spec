@@ -68,6 +68,26 @@ rule A rival is paid for a gap too
   then rival score = 50
   then score = 0
 
+# ---- eggs
+# An egg lies in the open, away from every head: the first there has it.
+
+rule An egg comes when a round is two and a half seconds old, away from every head
+  given you across = 0.1
+  given you heading = 90
+  wait 2.3
+  then egg = no
+  wait 0.7
+  then egg = yes
+  then egg from you >= 0.1
+
+rule An egg pays a hundred times the round, and each more in the round a hundred more
+  given round = 1 | 3
+  when eat egg
+  then score = 100 | 300
+  then egg = no
+  when eat egg
+  then score = 300 | 900
+
 # ---- going out
 # Making others run into you pays; running into them pays them.
 

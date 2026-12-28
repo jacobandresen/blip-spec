@@ -121,6 +121,17 @@ rule The run ends when the ball is back on the bat
   when break
   then score = 70
 
+rule The bell behind the wall pays for each ring, and more for each one before the ball is back, up to five times
+  given level = 1 | 1 | 1 | 2
+  when ring bell = 1 | 2 | 6 | 1
+  then score = 250 | 750 | 5000 | 500
+
+rule The bell's count ends when the ball is back on the bat
+  when ring bell = 2
+  when land at = 0
+  when ring bell
+  then score = 1000
+
 rule A brick turns the ball back
   when strike row = 6
   then ball rising = no

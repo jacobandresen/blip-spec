@@ -71,6 +71,19 @@ rule Every three hits without a miss are worth one more time, up to eight
   when shoot octopus
   then score = 10 | 10 | 20 | 30 | 70 | 80 | 80
 
+rule Every tenth hit in a row loads a lance
+  given hits in a row = 8 | 9 | 19 | 24
+  when shoot octopus
+  then lance is loaded = no | yes | yes | no
+
+rule A lance takes a whole column, each invader in it worth one time more than the last, and is no miss
+  given lance is loaded
+  when shoot up a full column
+  then invaders = 36
+  then score = 350
+  then hits in a row = 4
+  then shield blocks = 48
+
 rule A shot that hits nothing, or a lost cannon, ends the run
   given invaders = 1
   given hits in a row = 9
