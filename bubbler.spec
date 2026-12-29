@@ -10,6 +10,11 @@
 # angry            faster, and harder to be near
 # hat              the strawberry hat: it takes the first touch
 game Bubbler
+goal score
+toward nearest monster, share away
+risk hearts
+over game over
+cute round, big heads, big eyes, soft colours, gentle
 
 rule A game starts with five hearts and a hat
   then hearts = 5
@@ -51,32 +56,23 @@ rule Under a waterfall a jump is a third lower
   wait 1
   then jumped ~ 4.8 | 3.2
 
-rule A trapdoor shakes, drops whoever is on it, and closes again
+rule A trapdoor shakes for a moment, drops whoever is on it, and closes again
   given round = 4
   given on a trapdoor
-  wait 0.5
-  then trapdoor open = no
-  wait 0.3
-  then trapdoor open = yes
-  wait 2.2
-  then trapdoor open = yes
-  wait 0.4
-  then trapdoor open = no
+  wait 0.5 | 0.8 | 3 | 3.4
+  then trapdoor open = no | yes | yes | no
 
-rule Pins are up for one second in four and a half, and show before they come
+rule Pins show most of a second before they come
   given round = 4
   given pins just down
-  wait 2.3
-  then pins show = no
-  wait 0.2
-  then pins show = yes
-  then pins up = no
-  wait 0.8
-  then pins up = yes
-  wait 1
-  then pins up = yes
-  wait 0.2
-  then pins up = no
+  wait 2.3 | 2.5
+  then pins show = no | yes
+
+rule Pins are up for one second in four and a half
+  given round = 4
+  given pins just down
+  wait 2.5 | 3.3 | 4.3 | 4.5
+  then pins up = no | yes | yes | no
 
 # ---- bubbles
 # A bubble catches only in the moment it is blown. After that it is a thing to pop, or to stand on.
@@ -301,17 +297,21 @@ rule Without the hat the touch costs a heart, after a fall
   then hat = yes
   then tile = 1
 
-rule A lost hat leaves nearly two seconds to get away, a new heart three and a half
-  given hat = yes | no
+rule A lost hat leaves nearly two seconds to get away
+  given hat = yes
   when touch walker
-  wait 1.7 | 4.8
+  wait 1.7 | 1.9
   when touch walker
-  then hat = no | yes
-  then falls = no
-  wait 0.2
-  when touch walker
-  then falls = yes | no
   then hat = no
+  then falls = no | yes
+
+rule A new heart comes with a hat, and three and a half seconds to get away
+  given hat = no
+  when touch walker
+  wait 4.8 | 5
+  when touch walker
+  then falls = no
+  then hat = yes | no
 
 # ---- the clock
 # A room is never safe for long.
@@ -358,27 +358,11 @@ rule The next round comes five seconds later, and the last one ends the game wel
   then round = 2 | 14
   then won = no | yes
 
-rule Out of hearts, there are nine seconds to play on in the same round
-  given round = 3
-  given hearts = 1
-  given hat = no
-  given score = 700
-  when touch walker
-  wait 1.5
-  then game over = yes
-  wait 1
-  when press
-  then game over = no
-  then round = 3
-  then hearts = 5
-  then score = 0
-
-rule After nine seconds without an answer the game is over
-  given hearts = 1
-  given hat = no
-  when touch walker
-  wait 11
-  then ready for a new game = yes
+shares second chance
+  where place is round
+  where lose the game is given hearts = 1; given hat = no; when touch walker
+  where full is 5
+  where lives is hearts
 
 rule A second dragon may join at any time, with hearts and a score of its own
   given hearts = 2

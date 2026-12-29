@@ -10,6 +10,14 @@
 # multiple       what the latest meal in a run of quick ones was multiplied by; 1 when there is no run
 # time           seconds since the rule's first "when"
 game Serpent
+goal score
+toward food share away
+risk lives
+over game over
+cute round 0.5, big eyes, soft colours
+tune quick steps = 16 | 22 | 28 | 34      # how long a run of quick meals waits for the next
+tune mouse stays = 4 | 6 | 8 | 10         # seconds
+tune meals a level = 3 | 5 | 7
 
 rule A game starts with three lives, on level one, with a short snake going right
   then lives = 3
@@ -152,21 +160,19 @@ rule The shears stay seven seconds
 # ---- crashing
 # A crash costs a life and the run of meals, not what has been won.
 
-rule Wall, body and obstacle each cost a life, and the snake starts again short
+rule Wall, body and obstacle each cost a life
   given level = 3
-  given length = 12
-  when hit wall
+  when hit wall | hit body | hit obstacle
   then lives = 2
   then playing = no
+
+rule After a crash the snake starts again, short and going right
+  given length = 12
+  when hit wall
   wait 1.6
   then playing = yes
   then length = 4
   then direction = right
-  when hit body
-  then lives = 1
-  wait 1.6
-  when hit obstacle
-  then lives = 0
 
 rule The cell the tail is leaving is safe
   when step onto the tail
@@ -192,18 +198,11 @@ rule A crash ends the run of quick meals and takes mouse and shears away
   then mouse = no
   then shears = no
 
-rule The last life ends the game, which waits two seconds before another
-  given lives = 1
-  when hit wall
-  then game over = yes
-  wait 1.8
-  when press start
-  then game over = yes
-  wait 0.4
-  when press start
-  then game over = no
-  then lives = 3
-  then score = 0
+shares another game
+  where place is level
+  where lose the game is given lives = 1; when hit wall
+  where full is 3
+  where press is press start
 
 # ---- the meadows
 # One a level; after the last the second comes again.

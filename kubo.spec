@@ -13,6 +13,10 @@
 # biting            dangers that can catch a hero now
 # time              seconds since the rule's first "when"
 game Kubo
+goal score
+risk lives
+over game over
+cute round, big heads, big eyes 0.5, soft colours 0.5
 
 rule A game starts with three lives on the first stage, the start cube dark
   then lives = 3
@@ -51,13 +55,19 @@ rule A new cube pays ten, and more in a run of them: one more time for every fou
   when hop down left
   then score = 10 | 10 | 20 | 30 | 40 | 40
 
-rule A hop onto a lit cube pays nothing and ends the run
+rule A hop onto a lit cube pays nothing
+  given row = 3
+  given column = 7
+  given unlit = 2
+  when hop up left
+  then score = 0
+
+rule A hop onto a lit cube ends the run
   given row = 3
   given column = 7
   given run = 8
   given unlit = 2
   when hop up left
-  then score = 0
   when hop down right
   when hop down left
   then score = 10
@@ -71,42 +81,46 @@ rule Off the board the hero falls, and loses a life
   then lives = 2
   then row = 1
 
-rule A lost life leaves the board as it was, and ends the run
-  given run = 8
+rule A lost life leaves the board as it was
   when hop down left
   when hop up right
-  then score = 60
   when hop up left
   wait 1.2
   then lives = 2
   then lit = 2
+
+rule A lost life ends the run
+  given run = 8
+  when hop up left
+  wait 1.2
   when hop down right
-  then score = 70
+  then score = 10
 
 # ---- the cubes
 # Each kind of cube bends the way: lamps shorten it, cracked cubes close it, switches undo it, springs leap over it.
 
-rule A lamp lights the four cubes round it, ten each whatever the run
+rule A lamp lights the four cubes round it
+  given stage = 2
+  when hop down left
+  when hop down right
+  then lit = 2
+  wait 0.2
+  then lit = 5
+
+rule A lamp pays ten for each cube it lights, whatever the run
   given stage = 2
   given run = 8
   when hop down left
   when hop down right
-  then lit = 2
   then score = 60
   wait 0.2
-  then lit = 5
   then score = 90
 
 rule A lamp lit by a lamp passes the light on, a moment later
   given stage = 12
   when hop down left
-  then lit = 1
-  wait 0.12
-  then lit = 4
-  wait 0.09
-  then lit = 6
-  wait 0.09
-  then lit = 8
+  wait 0 | 0.12 | 0.21 | 0.3
+  then lit = 1 | 4 | 6 | 8
 
 rule A lamp works once
   given stage = 2
@@ -117,17 +131,32 @@ rule A lamp works once
   then lit = 27
   then score = 10
 
-rule A cracked cube is gone when it is left after the second landing
+rule A cracked cube holds the first time
   given stage = 3
   given row = 2
   given column = 4
   when hop down right
   when hop up right
   then cubes = 25
+
+rule A cracked cube is gone when it is left after the second landing
+  given stage = 3
+  given row = 2
+  given column = 4
+  when hop down right
+  when hop up right
   when hop down left
-  then cubes = 25
   when hop up left
   then cubes = 24
+
+rule Where a cracked cube was the hero falls
+  given stage = 3
+  given row = 2
+  given column = 4
+  when hop down right
+  when hop up right
+  when hop down left
+  when hop up left
   when hop down right
   then falling = yes
 
@@ -139,8 +168,8 @@ rule A cracked cube the rest of the board hangs on holds
   when hop down left
   when hop up right
   when hop down left
-  then cubes = 25
   when hop up right
+  then cubes = 25
   then falling = no
 
 rule A switch turns the rest of its row off
@@ -168,12 +197,17 @@ rule A spring can throw a hero off the board
 # ---- the balloons
 # Two ways out of a corner, worth points to those who do not need them.
 
-rule A balloon beside the board takes the hero back to the start
+rule A hop onto a balloon beside the board rides it, once
   given row = 5
   given column = 3
   when hop up left
   then riding = yes
   then balloons = 1
+
+rule A balloon takes the hero back to the start
+  given row = 5
+  given column = 3
+  when hop up left
   wait 1.8
   then riding = no
   then row = 1
@@ -197,26 +231,33 @@ rule Nothing catches a hero on a balloon, nor just after
   wait 1.75
   then grace ~ 0.8
 
-rule A shadow loses a hero on a balloon, and is gone two and a half seconds later
+rule A shadow cannot bite a hero on a balloon
   given row = 5
   given column = 3
   given shadow down left
   when hop up left
   then biting = 0
-  wait 2.3
-  then dangers = 1
-  wait 0.4
-  then dangers = 0
+
+rule A shadow that lost its hero is gone in two and a half seconds
+  given row = 5
+  given column = 3
+  given shadow down left
+  when hop up left
+  wait 2.3 | 2.7
+  then dangers = 1 | 0
 
 # ---- dangers
 # Every danger shows itself before it can hurt, and each asks for something else: look up, keep moving, guard the lit cubes,
 # keep away, get off the line.
 
-rule A die, a shadow or a glitch catches the hero who hops onto it: a life is lost and every danger gone
+rule A die, a shadow or a glitch catches the hero who hops onto it
   given die down left | shadow down left | glitch down left
   when hop down left
   then caught = yes
-  then lives = 3
+
+rule Being caught costs a life, and takes every danger away
+  given die down left | shadow down left | glitch down left
+  when hop down left
   wait 1.3
   then caught = no
   then lives = 2
@@ -250,24 +291,17 @@ rule A glitch does not bite a hero who stands where it shows
 rule A die shows for a second, then drops onto one of the top two rows
   given grace = 9
   when die comes
+  wait 0.9 | 1.1
   then dangers = 1
-  then biting = 0
-  wait 0.9
-  then biting = 0
-  wait 0.2
-  then biting = 1
+  then biting = 0 | 1
   then danger row <= 2
 
 rule A die bounces down a row every three quarters of a second
   given row = 6
   given column = 2
   given die on the start
-  wait 0.7
-  then danger row = 1
-  wait 0.3
-  then danger row = 2
-  wait 0.8
-  then danger row = 3
+  wait 0.7 | 1 | 1.8
+  then danger row = 1 | 2 | 3
 
 rule A die is gone after five bounces, or off the foot of the board
   given grace = 9
@@ -279,18 +313,20 @@ rule A die is gone after five bounces, or off the foot of the board
 
 # shadow
 
-rule A shadow rises four hops behind, and follows the hero's own hops
+rule A shadow shows at the start for a second, four hops behind
   when hop down left = 4
   when shadow comes
-  then dangers = 1
   then danger row = 1
   wait 0.9
+  then dangers = 1
   then biting = 0
-  wait 2.4
-  then caught = no
-  then danger row = 4
-  wait 0.6
-  then caught = yes
+
+rule A shadow follows the hero's own hops
+  when hop down left = 4
+  when shadow comes
+  wait 3.3 | 3.9
+  then danger row >= 4
+  then caught = no | yes
 
 rule There is no shadow before the hero has hopped four times
   when hop down left = 3
@@ -368,12 +404,8 @@ rule Another comes as long after the last one is gone
   given grace = 60
   given row = 7
   given column = 2
-  wait 6.1
-  then dangers = 1
-  wait 7
-  then dangers = 0
-  wait 7
-  then dangers = 1
+  wait 6.1 | 13.1 | 20.1
+  then dangers = 1 | 0 | 1
 
 rule After a lost life the next danger comes within four seconds
   given stage = 2 | 5 | 14
@@ -472,20 +504,24 @@ rule A stage waits for light still passing between lamps
   wait 0.15
   then stage cleared = yes
 
-rule The next stage comes after three and a half seconds, with two to look at it
+rule The next stage comes after three and a half seconds
   given unlit = 1
   when hop down left
-  wait 3.3
-  then stage = 1
-  wait 0.2
-  then stage = 2
-  then playing = no
-  then stomp left = yes
+  wait 3.3 | 3.5
+  then stage = 1 | 2
+
+rule A new stage is dark, and its stomp is back
+  given unlit = 1
+  when hop down left
+  wait 3.5
   then lit = 0
-  wait 1.8
-  then playing = no
-  wait 0.3
-  then playing = yes
+  then stomp left = yes
+
+rule A new stage can be looked at for two seconds before it is played
+  given unlit = 1
+  when hop down left
+  wait 5.3 | 5.6
+  then playing = no | yes
 
 rule A press after a second and a half goes on to it
   given unlit = 1
@@ -544,41 +580,20 @@ rule A life is won at ten thousand points
   when hop down left
   then lives = 3 | 4
 
-rule With no life left the stage can be taken up again, for nine seconds
-  given lives = 1
-  when hop up left
-  wait 1.2
-  then lives = 0
-  then continue offered = yes
-  wait 8.7
-  then game over = no
-  wait 0.4
-  then game over = yes
+shares second chance
+  where place is stage
+  where lose the game is given lives = 1; when hop up left
+  where full is 3
 
-rule Going on keeps the board as it was, with three lives and no points
+rule Going on finds the board as it was, and the hero at the top
   given lives = 1
   when hop down left
   when hop up right
   when hop up left
   wait 2.2
   when press
-  then continue offered = no
-  then playing = yes
-  then lives = 3
-  then score = 0
   then lit = 2
   then row = 1
-
-rule A press after the end starts another game
-  given lives = 1
-  given stage = 3
-  when hop up left
-  wait 12.5
-  when press
-  then game over = no
-  then stage = 1
-  then lives = 3
-  then score = 0
 
 # ---- two heroes
 # Two light one board together, each for their own points.
@@ -612,7 +627,6 @@ rule One hero plays on while the other is out
   when second press
   when hop up left
   wait 1.2
-  then lives = 0
   then playing = yes
   then continue offered = no
   when second hops down right

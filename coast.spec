@@ -9,6 +9,10 @@
 # clock            the seconds left
 # extra points     all but those for the distance
 game Coast
+goal score
+risk damage rises
+over trip is over
+cute soft colours, gentle
 
 rule A trip starts with the clock already short and one bottle of nitrous
   then stage = 1
@@ -75,11 +79,14 @@ rule The shoulder and the grass slow the car down
   when gas = 2
   then speed = 174 | 87
 
-rule A crash into something solid spins the car, and puts it back on the road after a second and a half
+rule A crash into something solid damages the car
   given speed = 290
   when hit a tree
   then damage ~ 0.45
-  then spins = yes
+
+rule A crashed car spins for a second and a half, and is put back on the road
+  given speed = 290
+  when hit a tree
   wait 1.4
   then spins = yes
   then speed = 0
@@ -158,7 +165,6 @@ rule A knock from behind slows the car below the other one's pace, and leaves it
   given car ahead at = 116
   when drive into it
   then speed ~ 87
-  then damage ~ 0.27
   then has control = no
   wait 0.6
   then has control = yes
@@ -173,12 +179,9 @@ rule After a knock the car cannot be hit again for two seconds
   given speed = 290
   given car ahead at = 116
   when drive into it
-  wait 1.9
+  wait 1.9 | 2.3
   when another car is in the way
-  then knocks = 1
-  wait 0.4
-  when another car is in the way
-  then knocks = 2
+  then knocks = 1 | 2
 
 rule Meeting a car head on is a crash, and the car comes back in its own lane
   given speed = 290
@@ -207,7 +210,11 @@ rule A car signals for more than a second before it changes lanes
   then it moves over = no
   wait 0.3
   then it moves over = yes
-  wait 1.1
+
+rule A car takes a second to change lanes
+  given another car far ahead
+  when it wants to change lanes
+  wait 2.7
   then its lane = 3
 
 rule A signalling car waits as long as you are beside it

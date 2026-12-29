@@ -9,6 +9,11 @@
 # way down         the stairs out of the chamber
 # wards            what the Warlock must lose before he falls
 game Warlock
+goal score
+toward what is left to do, share away
+risk lives
+over game over
+cute none
 
 rule A game starts in the first chamber with three lives
   then chamber = 1
@@ -150,17 +155,18 @@ rule A wraith close to the wizard stands in sight for a moment, and then it poun
   wait 0.6
   then lives = 2
 
-rule A gargoyle raises its wings for almost a second before every fireball, four seconds apart
+rule A gargoyle raises its wings for almost a second before a fireball
   given waking gargoyle
   wait 0.8
   then wings are up = yes
   then fireballs cast = 0
   wait 0.2
   then fireballs cast = 1
-  wait 3.8
-  then fireballs cast = 1
-  wait 0.4
-  then fireballs cast = 2
+
+rule A gargoyle's fireballs are four seconds apart
+  given waking gargoyle
+  wait 1 | 4.8 | 5.2
+  then fireballs cast = 1 | 1 | 2
 
 rule A gargoyle's fireball goes up if it can, or else down, or else to the side
   given waking gargoyle | waking gargoyle under a wall | waking gargoyle between walls
@@ -228,16 +234,18 @@ rule From the second chamber the last monster brings a dragon whelp, but never i
   when slay the monsters
   then whelp = no | yes | yes | no | yes | no
 
-rule The whelp keeps the way down shut until it is struck, or flies off after seven seconds
+rule The whelp flies off after seven seconds, with its prize
   given chamber = 2
   when do both
-  then way down is open = no
-  wait 6.8
-  then whelp = yes
-  wait 0.4
-  then whelp = no
-  then way down is open = yes
+  wait 6.8 | 7.2
+  then whelp = yes | no
   then next chamber pays double = no
+
+rule The whelp keeps the way down shut
+  given chamber = 2
+  when do both
+  wait 6.8 | 7.2
+  then way down is open = no | yes
 
 rule The whelp flits about six tiles a second
   given chamber = 2
@@ -245,19 +253,30 @@ rule The whelp flits about six tiles a second
   wait 2.2
   then whelp steps ~ 10
 
-rule Striking the whelp pays a thousand, and everything in the next chamber pays double
+rule Striking the whelp pays a thousand, and opens the way down
   given chamber = 2
   when do both
   given score = 0
   when strike the whelp
   then score = 1000
   then way down is open = yes
+
+rule After a struck whelp everything in the next chamber pays double
+  given chamber = 2
+  when do both
+  when strike the whelp
   when go down
   given score = 0
   given imp ahead = 2
   when bolt
   wait 0.4
   then score = 200
+
+rule Only one chamber pays double
+  given chamber = 2
+  when do both
+  when strike the whelp
+  when go down
   when do both
   wait 7.2
   when go down
@@ -285,18 +304,16 @@ rule A used pair stays shut for three seconds, and nobody can step on it
 # ---- the Warlock
 # He keeps to a rhythm: appear, aim, cast, linger. Only lingering can he be hurt.
 
-rule The Warlock appears, aims and casts his fire in under two seconds, then lingers for one, and moves on
+rule The Warlock appears, aims and casts his fire in under two seconds
   given chamber = 6
-  wait 1.7
-  then fireballs cast = 0
-  then he lingers = no
-  wait 0.2
-  then fireballs cast = 1
-  then he lingers = yes
-  wait 0.8
-  then circle = 1
-  wait 0.4
-  then circle = 2
+  wait 1.7 | 1.9
+  then fireballs cast = 0 | 1
+  then he lingers = no | yes
+
+rule The Warlock lingers for a second, and moves on to the next circle
+  given chamber = 6
+  wait 2.7 | 3.1
+  then circle = 1 | 2
 
 rule A bolt breaks a ward while he lingers, and flies through him at any other time
   given chamber = 6
@@ -331,17 +348,17 @@ rule Out of the sanctum the way leads to the spell circle
   when go down
   then in the spell circle = yes
 
-rule Five stones light up one by one, and then there are twenty seconds to touch them in that order
+rule Five stones light up one by one, in under four seconds
   given the spell circle
-  wait 3.4
-  then stones are showing = yes
-  wait 0.4
-  then stones are showing = no
-  wait 19.4
-  then in the spell circle = yes
-  wait 0.6
-  then in the spell circle = no
-  then chamber = 7
+  wait 3.4 | 3.8
+  then stones are showing = yes | no
+
+rule There are twenty seconds to touch the stones in that order, and then the next chamber
+  given the spell circle
+  wait 23.2 | 23.8
+  then in the spell circle = yes | no
+  wait 0.1
+  then chamber >= 6 | 7
 
 rule Every right stone pays a hundred more than the last, and the fifth ends it
   given the spell circle
@@ -363,7 +380,7 @@ rule A monster's touch and a fireball each cost a life
   when touch imp | touch wraith | touch hound | touch gargoyle | touch fireball
   then lives = 2
 
-rule The wizard is back at the start after two seconds, and safe for two more
+rule The wizard is back at the start after two seconds
   when right = 0.5
   when touch imp
   wait 1.9
@@ -371,12 +388,12 @@ rule The wizard is back at the start after two seconds, and safe for two more
   wait 0.2
   then wizard is down = no
   then went = 0
-  wait 1.6
+
+rule The wizard back at the start is safe for two more seconds
   when touch imp
-  then lives = 2
-  wait 0.4
+  wait 3.7 | 4.1
   when touch imp
-  then lives = 1
+  then lives = 2 | 1
 
 rule A monster that waits at the start is sent elsewhere
   when right = 0.5
@@ -386,24 +403,11 @@ rule A monster that waits at the start is sent elsewhere
   then monsters at the start = 0
   then monsters = 1
 
-rule Out of lives, there are nine seconds to play on in the same chamber
-  given chamber = 3
-  given lives = 1
-  given score = 700
-  when touch imp
-  then game over = yes
-  wait 1
-  when bolt
-  then game over = no
-  then chamber = 3
-  then lives = 3
-  then score = 0
-
-rule After nine seconds without an answer the game is over
-  given lives = 1
-  when touch imp
-  wait 10
-  then ready for a new game = yes
+shares second chance
+  where place is chamber
+  where lose the game is given lives = 1; when touch imp
+  where full is 3
+  where press is bolt
 
 # ---- two wizards
 

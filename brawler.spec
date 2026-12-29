@@ -9,6 +9,9 @@
 # other            the opponent
 # strong trick     a trick done with its own move of the stick; with both buttons at once it is weak
 game Brawler
+goal points
+risk rounds lost rises
+cute none
 
 rule A round starts with a bow, and then gives forty-five seconds
   given a new round
@@ -29,9 +32,9 @@ rule The stronger the blow, the longer it takes
   then open after a miss ~ 0.15 | 0.167 | 0.267 | 0.367
 
 rule The sweep, the uppercut and the throw put the other on the floor
-  when sweep | uppercut | throw | high kick
-  then damage = 13 | 15 | 18 | 17
-  then other on the floor = yes | yes | yes | no
+  when sweep | uppercut | throw
+  then damage = 13 | 15 | 18
+  then other on the floor = yes
 
 rule A blow out of a jump hurts more than one from the ground
   when jump punch | jump kick
@@ -147,11 +150,11 @@ rule Many blows in a short time make the other dizzy and helpless, once a round
   wait 1.7
   then other is dizzy = no
 
-rule A fighter lies on the floor for a second, and cannot be hit while getting up
+rule A fighter lies on the floor for a second, and cannot be hit there or while getting up
   when sweep
-  wait 0.65
+  wait 0.2 | 0.65
   then other cannot be hit = yes
-  wait 0.4
+  wait 0.85 | 0.4
   then other on the floor = no
 
 # ---- tricks
@@ -218,14 +221,20 @@ rule A step ends behind the other's back
   when strong trick 3
   then is behind the other = yes
 
-rule A web holds the other for five seconds, or until the second blow
+rule A web holds the other until the second blow
   given Webber
   when strong trick 1
+  when low punch
   then other is webbed = yes
-  when low punch | do nothing
+  when low punch
+  then other is webbed = no
+
+rule A web nobody touches holds for five seconds
+  given Webber
+  when strong trick 1
+  when do nothing
+  when do nothing
   then other is webbed = yes
-  when low punch | do nothing
-  then other is webbed = no | yes
   wait 5
   then other is webbed = no
 
@@ -504,10 +513,10 @@ rule Two players cannot choose the same fighter, and play one fight without a la
 
 rule What each has to fight with
   given                             Ryuka | Brutus | Kestrel | Giotto | Webber | Gamma | Zenith | Jade | Regent | Kite | Aurelia | Mack | Drake | Lancer
-  then health =                       100 |    120 |     108 |     88 |     90 |    92 |    200 |   96 |    106 |   98 |     106 |  108 |   110 |    112
+  then health =                       100 |    120 |     108 |     96 |     90 |    92 |    200 |   96 |    106 |   98 |     106 |  108 |   110 |    112
   then crosses the stage in ~         4.2 |    5.7 |     3.3 |    2.5 |    1.8 |   6.5 |    1.7 |  3.1 |    4.9 |  2.7 |     6.2 |  3.9 |   2.8 |    3.7
   then jumps higher than Ryuka by ~  1.00 |   0.77 |    1.25 |   1.69 |   1.44 |  0.81 |   1.00 | 1.39 |   0.92 | 1.35 |    0.74 | 1.04 |  1.30 |   1.17
-  then strength ~                       1 |   1.28 |    0.96 |      1 |   0.92 |  1.45 |      3 | 0.94 |   1.06 | 0.98 |    1.08 | 1.05 |  1.08 |    1.1
+  then strength ~                       1 |   1.28 |    0.96 |    1.2 |   0.92 |  1.45 |      3 | 0.94 |   1.06 | 0.98 |    1.08 | 1.05 |  1.08 |    1.1
   then reach ~                       1.00 |   0.88 |    1.12 |   0.56 |   1.08 |  1.23 |   1.00 | 1.14 |   1.02 | 1.12 |    1.02 | 1.00 |  1.06 |   1.08
   then size ~                           1 |      1 |       1 |    0.5 |      1 |   1.5 |      1 |    1 |      1 |    1 |    1.08 |    1 |     1 |   1.02
 

@@ -12,6 +12,10 @@
 # times               what the next hit is multiplied by
 # grace               seconds the ship cannot be hurt
 game Meteors
+goal score
+risk lives
+over game over
+cute none
 
 rule A game starts with three ships and three rocks, the ship in the middle, pointing up
   given wave = 1
@@ -181,14 +185,8 @@ rule A saucer fires its first shot after half its wait, and then once every full
   given wave = 1
   given grace = 9
   when saucer comes
-  wait 0.65
-  then saucer shots = 0
-  wait 0.1
-  then saucer shots = 1
-  wait 1.25
-  then saucer shots = 0
-  wait 0.2
-  then saucer shots = 1
+  wait 0.65 | 0.75 | 2 | 2.2
+  then saucer shots = 0 | 1 | 0 | 1
 
 rule A large saucer aims roughly, a small one truly
   when large saucer shoots | small saucer shoots
@@ -224,13 +222,16 @@ rule Whatever the ship flies into breaks too, and pays nothing
   then medium rocks = 2 | 0
   then saucer = no
 
-rule The next ship comes after a second and a half, in the middle, with two and a half seconds of grace
+rule The next ship comes after a second and a half
   given across = 0.2
   when rock hits you
-  wait 1.5
-  then ship = no
-  wait 0.2
-  then ship = yes
+  wait 1.5 | 1.7
+  then ship = no | yes
+
+rule The next ship is at rest in the middle, with two and a half seconds of grace
+  given across = 0.2
+  when rock hits you
+  wait 1.7
   then across ~ 0.5
   then speed = 0
   then grace ~ 2.5
@@ -258,20 +259,10 @@ rule A ship is won every ten thousand points
 
 # ---- the end
 
-rule The last ship ends the game, and after two seconds a press starts another
-  given wave = 3
-  given lives = 1
-  when rock hits you
-  then game over = yes
-  wait 1.8
-  when press
-  then game over = yes
-  wait 0.3
-  when press
-  then game over = no
-  then lives = 3
-  then score = 0
-  then wave = 1
+shares another game
+  where place is wave
+  where lose the game is given lives = 1; when rock hits you
+  where full is 3
 
 # ---- wave by wave
 # One rock more each wave, and the saucers come and shoot more often. The first two are slower, to learn to steer.

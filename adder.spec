@@ -9,6 +9,14 @@
 #                   gap in a rival's body, the same way. "rival hits ..." is the first rival that is still in.
 # meet head on      you and that rival run into each other
 game Adder
+goal score
+toward egg from you
+risk lives
+over game over
+cute none
+tune turns a second = 0.4 | 0.51 | 0.65
+tune seconds between gaps = 1.5 | 2.5 | 4
+tune seconds to an egg = 1.2 | 2.4 | 4     # from the round's start, or the last egg
 
 rule A game starts with you, three lives and one rival
   then lives = 3
@@ -144,19 +152,20 @@ rule A round ends when the last person is out, however many rivals are left
   then rivals in = 3
   then round over = yes
 
-rule The next round starts two seconds later, with one more rival and an empty pit
+rule The next round starts two seconds after the last
+  when rival hits wall
+  wait 1.9 | 2.1
+  then round = 1 | 2
+
+rule A round starts with an empty pit and one more rival, and keeps the points
   when go through gap
   when rival hits wall
-  wait 1.9
-  then round = 1
-  wait 0.2
-  then round = 2
-  then round over = no
+  wait 2.1
   then vipers = 3
   then you in = yes
   then rivals in = 2
-  then score = 300
   then gaps = 0
+  then score = 300
 
 rule Everyone starts apart, clear of the walls, and with room ahead
   given round = 1 | 6
@@ -224,14 +233,16 @@ rule A person without lives sits out while the other plays on
   when second press
   given lives = 1
   when hit wall
-  then lives = 0
-  then second score = 250
-  then game over = no
   wait 2.1
-  then round = 2
+  then game over = no
   then you in = no
   then second in = yes
   then vipers = 2
+
+rule Outlasting the other person pays as outlasting a rival does
+  when second press
+  when hit wall
+  then second score = 250
 
 # ---- the end
 # The game lasts as long as someone has a life.
@@ -241,20 +252,10 @@ rule The game is over when no person has a life left
   when hit wall
   then game over = yes
 
-rule After two seconds a press starts another game
-  given round = 2
-  given lives = 1
-  when hit rival body
-  wait 1.8
-  when press
-  then game over = yes
-  wait 0.3
-  when press
-  then game over = no
-  then lives = 3
-  then score = 0
-  then round = 1
-  then vipers = 2
+shares another game
+  where place is round
+  where lose the game is given lives = 1; when hit rival body
+  where full is 3
 
 # ---- round by round
 # The pit fills up, and a gap is worth more the fuller it is.

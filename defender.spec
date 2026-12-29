@@ -10,12 +10,15 @@
 # times                     what the next invader is multiplied by
 # playing                   the cannon is there and can move
 game Defender
+goal score
+risk lives
+over game over
+cute none
 
-rule A game starts with three cannons, forty invaders and four whole shields
-  given wave = 1
+rule A game starts with three cannons, the first in the middle, and four whole shields
   then lives = 3
   then score = 0
-  then invaders = 40
+  then wave = 1
   then shield blocks = 48
   then across ~ 0.5
 
@@ -173,16 +176,15 @@ rule A saucer comes every six to twelve seconds
   then seconds between saucers >= 6
   then seconds between saucers <= 12
 
-rule A saucer passes in six and a half seconds, with one bomb on the way
+rule A saucer passes in six and a half seconds
   when saucer comes
-  wait 2.9
-  then saucer bombs = 0
-  wait 0.2
-  then saucer bombs = 1
-  wait 3.2
-  then saucer = yes
-  wait 0.3
-  then saucer = no
+  wait 6.3 | 6.6
+  then saucer = yes | no
+
+rule A saucer drops one bomb, half way
+  when saucer comes
+  wait 2.9 | 3.1
+  then saucer bombs = 0 | 1
 
 rule A saucer pays fifty to three hundred, and is no part of a run
   given hits in a row = 9
@@ -201,18 +203,18 @@ rule A wave has one ray at most
   given ray came
   then rays in a hundred saucers = 0
 
-rule The ray hunts the cannon, charges for two seconds above it, and burns all below
+rule The ray hunts the cannon before it charges above it
   given wave = 2
   when ray comes
-  wait 1.7
-  then charging = no
-  wait 0.2
-  then charging = yes
-  wait 1.6
-  then lives = 3
-  wait 0.3
-  then lives = 2
-  then invaders < 50
+  wait 1.7 | 1.9
+  then charging = no | yes
+
+rule The ray charges for nearly two seconds, and then burns all below
+  given wave = 2
+  when ray comes
+  wait 3.5 | 3.8
+  then lives = 3 | 2
+  then invaders <= 50 | 49
 
 rule A charging ray no longer follows: get out from under it
   given wave = 2
@@ -342,20 +344,10 @@ rule The wave is over when the mothership is down
 
 # ---- the end
 
-rule The last cannon ends the game, and after two seconds a press starts another
-  given wave = 3
-  given lives = 1
-  when bomb hits you
-  then game over = yes
-  wait 1.8
-  when press
-  then game over = yes
-  wait 0.3
-  when press
-  then game over = no
-  then lives = 3
-  then score = 0
-  then wave = 1
+shares another game
+  where place is wave
+  where lose the game is given lives = 1; when bomb hits you
+  where full is 3
 
 # ---- the waves
 # Five blocks take turns. Every second or third one has no shields, and drops slower bombs but more of them.

@@ -8,6 +8,10 @@
 # kills in a row   planes and targets shot down since the last hit
 # wingman          a second player's plane
 game Raider
+goal score
+risk lives
+over game over
+cute none
 
 rule A game starts with three planes, the smallest guns and a full belt
   then lives = 3
@@ -74,17 +78,17 @@ rule The first cough comes after twenty-five seconds, the next ones after twenty
   then shortest wait ~ 22
   then longest wait ~ 45
 
-rule A break throws the plane sideways, once every four seconds
+rule A break throws the plane sideways
   when break
   wait 0.4
   then went ~ 0.15
+
+rule A plane can break once every four seconds
+  when break
+  wait 0.4 | 4.2
   when break
   wait 0.4
-  then went ~ 0.15
-  wait 3.4
-  when break
-  wait 0.4
-  then went ~ 0.3
+  then went ~ 0.15 | 0.3
 
 # ---- guns and ammunition
 # Better guns fire more at once and faster, and empty the belt faster too.
@@ -239,46 +243,35 @@ rule After a hit the plane is safe for a little over a second
   when a round hits
   then health = 3
 
-rule The next plane comes after a second and a half, whole and rearmed, and safe for as long again
+rule The next plane comes after a second and a half
+  given health = 1
+  when a round hits
+  wait 1.5 | 1.7
+  then lives = 2
+  then flying = no | yes
+
+rule The next plane is whole and rearmed, and keeps the guns
   given health = 1
   given guns = 3
   given ammunition = 5
   when a round hits
-  then lives = 2
-  wait 1.5
-  then flying = no
-  wait 0.2
-  then flying = yes
+  wait 1.7
   then health = 5
   then ammunition = 400
   then guns = 3
-  wait 1.2
-  when a round hits
-  then health = 5
-  wait 0.4
-  when a round hits
-  then health = 4
 
-rule Out of planes, there are nine seconds to play on at the same level
-  given level = 3
-  given lives = 1
-  given health = 1
-  given score = 700
-  when a round hits
-  then game over = yes
-  wait 1
-  when fire = 0.1
-  then game over = no
-  then level = 3
-  then lives = 3
-  then score = 0
-
-rule After nine seconds without an answer the game is over
-  given lives = 1
+rule The next plane is safe for a second and a half
   given health = 1
   when a round hits
-  wait 9.5
-  then ready for a new game = yes
+  wait 2.9 | 3.3
+  when a round hits
+  then health = 5 | 4
+
+shares second chance
+  where place is level
+  where lose the game is given lives = 1; given health = 1; when a round hits
+  where full is 3
+  where press is fire
 
 # ---- the sea
 # Boats are a gift. Islands shoot, and the beam leaves no way round.
@@ -404,14 +397,8 @@ rule The giant's guns and lasers can be shot off, for points of their own
 rule A laser shows its line for a second before it burns, and burns for most of one
   given level = 6
   given laser is charging
-  wait 1.2
-  then laser burns = no
-  wait 0.2
-  then laser burns = yes
-  wait 0.4
-  then laser burns = yes
-  wait 0.4
-  then laser burns = no
+  wait 1.2 | 1.4 | 1.8 | 2.2
+  then laser burns = no | yes | yes | no
 
 rule The last giant fires twice as often when half its strength is gone
   given level = 7
@@ -492,19 +479,22 @@ rule A pair that breaks together cannot be hit for a moment
   when a round hits
   then health = 4 | 4 | 5
 
-rule A wingman shot down is back after three seconds, three times
+rule A wingman shot down is back after three seconds
   when wingman joins
   when wingman is shot down
+  wait 2.9 | 3.1
   then wingman lives = 2
-  wait 2.9
-  then wingman flies = no
-  wait 0.2
-  then wingman flies = yes
+  then wingman flies = no | yes
+
+rule A wingman shot down three times stays away
+  when wingman joins
   when wingman is shot down
   wait 3.1
   when wingman is shot down
-  then wingman lives = 0
+  wait 3.1
+  when wingman is shot down
   wait 4
+  then wingman lives = 0
   then wingman flies = no
 
 # ---- the levels

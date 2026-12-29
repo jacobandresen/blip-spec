@@ -1,0 +1,10 @@
+{
+  "name": "blip-spec",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node tools/spec.mjs check",
+    "ai": "node tools/ai.mjs"
+  }
+}

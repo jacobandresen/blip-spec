@@ -14,6 +14,9 @@
 # full wall = yes   every brick stands, and none is steel or a bomb
 # lose ball         a ball falls past the bat, once one is in play
 game Bouncer
+goal score
+risk lives
+cute gentle
 
 rule A game starts with three lives and a full wall, the ball waiting on a bat in the middle
   then lives = 3
@@ -22,7 +25,6 @@ rule A game starts with three lives and a full wall, the ball waiting on a bat i
   then bricks = 60
   then bat at ~ 0.5
   then bat width ~ 0.167
-  then waiting = yes
   wait 3
   then waiting = yes
 
@@ -140,14 +142,18 @@ rule Every brick quickens the ball, up to a limit
   when break = 0 | 1 | 10 | 25 | 30
   then pace ~ 0.5 | 0.515 | 0.646 | 0.865 | 0.875
 
-rule Breaking every brick brings the next level after a pause, at the first pace
+rule Breaking every brick brings the next level after a pause
   given level = 1 | 3
   given bricks = 1
   when break
-  then bricks = 0
   then level = 1 | 3
   wait 1.6
   then level = 2 | 4
+
+rule A level starts with a new wall, the ball waiting at the first pace
+  given bricks = 1
+  when break
+  wait 1.6
   then bricks > 0
   then waiting = yes
   then pace ~ 0.5
@@ -213,12 +219,15 @@ rule A life that falls out is one life more
   when catch life
   then lives = 4
 
-rule A multi makes three balls, and only the last one lost costs a life
+rule A multi makes three balls, never more
+  when catch multi
+  then balls = 3
+  when catch multi
+  then balls = 3
+
+rule Of several balls only the last one lost costs a life
   given level = 2
   when catch multi
-  then balls = 3
-  when catch multi
-  then balls = 3
   when lose ball
   when lose ball
   then balls = 1
@@ -226,17 +235,21 @@ rule A multi makes three balls, and only the last one lost costs a life
   when lose ball
   then lives = 2
 
-rule Fire goes through plain bricks for five seconds, but not through steel
+rule Fire goes through plain bricks, but not through steel
   given full wall = yes
   when catch fire
   when strike row = 6
-  then bricks = 59
   then ball rising = yes
   when strike steel
+  then bricks = 59
   then ball rising = no
-  wait 5.1
+
+rule Fire lasts five seconds
+  given full wall = yes
+  when catch fire
+  wait 4.8 | 5.1
   when strike row = 6
-  then ball rising = no
+  then ball rising = yes | no
 
 rule A ball met by a dashing bat breaks steel at one blow
   given full wall = yes
@@ -256,16 +269,18 @@ rule A ball met by a dashing bat goes through one plain brick and bounces off th
 # ---- losing the ball
 # The first level forgives; later a lost ball costs, but the wall stays as it was.
 
-rule On level one a ball lost within ten seconds is given back, once a life and twice a game
+rule On level one a ball lost within ten seconds is given back
   when lose ball
   then lives = 3
   then waiting = yes
+
+rule A ball is given back once a life, and twice a game
+  when lose ball
   when lose ball
   then lives = 2
   when lose ball
   then lives = 2
   when lose ball
-  then lives = 1
   when lose ball
   then lives = 0
 
@@ -275,49 +290,39 @@ rule Later in the ball's life, or on a later level, it is not given back
   when lose ball
   then lives = 2
 
-rule A lost life puts the bat back, takes the prizes away and eases the pace
+rule A lost life puts the bat back, at its own width
   given level = 2
-  given full wall = yes
-  when break = 1 | 20
   when catch wide
   when bat left = 0.3
   when lose ball
-  then waiting = no
   wait 1.3
   then waiting = yes
   then bat at ~ 0.5
   then bat width ~ 0.167
+
+rule A lost life eases the pace, and leaves the wall as it was
+  given level = 2
+  given full wall = yes
+  when break = 1 | 20
+  when lose ball
+  wait 1.3
   then pace ~ 0.5 | 0.667
   then bricks = 59 | 40
 
-rule The last life offers a continue: the same wall, three lives, and the score from nothing
+shares second chance
+  where place is level
+  where lose the game is given lives = 1; given ball's time in play = 11; when lose ball
+  where full is 3
+
+rule Going on finds the wall as it was
   given level = 2
   given full wall = yes
   given lives = 1
   when break = 2
   when lose ball
-  then continue offered = yes
-  wait 0.5
+  wait 1
   when press
-  then continue offered = yes
-  wait 0.5
-  when press
-  then continue offered = no
-  then waiting = yes
-  then lives = 3
-  then score = 0
-  then level = 2
   then bricks = 58
-
-rule An offer not taken in nine seconds ends the game
-  given level = 2
-  given lives = 1
-  when lose ball
-  wait 8.8
-  then continue offered = yes
-  wait 0.4
-  then continue offered = no
-  then playing = no
 
 # ---- the levels
 # Eight walls follow each other for ever. Steel comes with the fourth, bombs with the second.

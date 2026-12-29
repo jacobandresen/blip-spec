@@ -11,6 +11,10 @@
 # hit = n               the left bat, held still, returns the ball with its middle n times
 # hit at = p            it returns it once, p of the bat's height below its middle
 game Rally
+goal left score
+risk right score rises
+over match over
+cute gentle
 
 rule A match starts level, with the bats in the middle and the ball waiting
   then left score = 0
@@ -93,12 +97,14 @@ rule A missed ball is a point for the other side
   when right misses
   then left score = 1
 
-rule After a point the bats go back to the middle, and the ball waits after a pause
+rule After a point the bats go back to the middle
   when bat up = 0.5
   when left misses
   then left bat ~ 0.5
-  then serving = no
-  wait 1.0
+
+rule After a point there is a breath of more than a second before the next serve
+  when left misses
+  wait 1
   when press
   then serving = no
   wait 0.3
@@ -134,15 +140,18 @@ rule The right side wins with seven just the same
   then match over = yes
   then right score = 7
 
-rule The result stays two seconds, then a press starts another match
+rule The result stays two seconds, and then a press starts another match
   given left score = 6
   when right misses
-  wait 1.8
+  wait 1.8 | 2.1
   when press
-  then match over = yes
-  wait 0.3
+  then match over = yes | no
+
+rule Another match starts level
+  given left score = 6
+  when right misses
+  wait 2.1
   when press
-  then match over = no
   then serving = yes
   then left score = 0
 

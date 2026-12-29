@@ -10,6 +10,10 @@
 # heart                 a subscriber has two; one who has none left stops the paper
 # run                   what the next delivery is multiplied by
 game Rounds
+goal score
+risk lives
+over game over
+cute soft colours
 
 rule A round starts on Monday with three lives, a paper for each subscriber and eight to spare
   then lives = 3
@@ -154,16 +158,15 @@ rule A car shows its lights for over a second before it backs out
   wait 0.2
   then it moves = yes
 
-rule A dog rattles its gate, then chases the bike for two and a half seconds
+rule A dog rattles its gate for a second before it comes
   when dog wakes
-  wait 0.8
-  then it moves = no
-  wait 0.2
-  then it moves = yes
-  wait 2.4
-  then it chases = yes
-  wait 0.3
-  then it chases = no
+  wait 0.8 | 1
+  then it moves = no | yes
+
+rule A dog chases the bike for two and a half seconds
+  when dog wakes
+  wait 3.4 | 3.7
+  then it chases = yes | no
 
 rule A paper thrown near a dog is worth more to it than the bike
   when dog wakes
@@ -173,14 +176,8 @@ rule A paper thrown near a dog is worth more to it than the bike
 
 rule A sprinkler hisses for a second before it sprays for two
   when sprinkler wakes
-  wait 2.4
-  then it sprays = no
-  wait 0.2
-  then it sprays = yes
-  wait 1.6
-  then it sprays = yes
-  wait 0.3
-  then it sprays = no
+  wait 2.4 | 2.6 | 4.2 | 4.5
+  then it sprays = no | yes | yes | no
 
 rule The cycle tracks are busiest on a dry working day
   given day = 1 | 4 | 6 | 7
@@ -243,26 +240,10 @@ rule Back on the bike, two seconds are safe
   when ride into car
   then fallen = yes
 
-rule The last life lost, nine seconds are left to ride the same day again
-  given day = 3
-  given lives = 1
-  given score = 500
-  when ride into car
-  wait 1.7
-  then game over = yes
-  then continue offered = yes
-  wait 1
-  when press
-  then game over = no
-  then day = 3
-  then lives = 3
-  then score = 0
-
-rule After nine seconds without an answer the round is over
-  given lives = 1
-  when ride into car
-  wait 11
-  then continue offered = no
+shares second chance
+  where place is day
+  where lose the game is given lives = 1; when ride into car
+  where full is 3
 
 # ---- the end of a day
 # Each day ends on the quay, where throwing is free.

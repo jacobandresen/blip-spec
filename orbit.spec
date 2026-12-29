@@ -12,6 +12,9 @@
 # bolt             a foe's shot
 # run              what the next foe is multiplied by
 game Orbit
+goal score
+risk lives
+cute none
 
 rule A game starts with three ships, at the bottom of the ring
   then lives = 3
@@ -157,10 +160,9 @@ rule A bolt flies straight out and takes over a second
   then lives = 2
 
 rule The last five dive twice as often, and fewer dive while swirls still come
-  given wave = 1
-  then seconds between dives ~ 2.5
-  then seconds between dives of the last five ~ 1.25
-  then seconds between dives while swirls come ~ 3.75
+  given wave = 1 | 24
+  then seconds between dives of the last five ~ 1.25 | 0.7
+  then seconds between dives while swirls come ~ 3.75 | 2.1
 
 rule Foes left over slip away into the dark, and the wave is over
   given foes = 5
@@ -276,19 +278,23 @@ rule The buoys shoot back
   wait 3.3
   then bolts = 1
 
-rule A buoy pays two hundred, the last of the three a thousand, and the middle one gives a double shot
+rule A buoy pays two hundred, and the last of the three a thousand
   given foes = 8
   given ship cannot be hurt
   wait 2
   when shoot side buoy
-  then score = 200
   when shoot other side buoy
   then score = 400
-  then double shot = no
   when shoot middle buoy
   then score = 1400
-  then double shot = yes
-  then buoys = 0
+
+rule The middle buoy gives a double shot
+  given foes = 8
+  given ship cannot be hurt
+  wait 2
+  when shoot side buoy | shoot middle buoy
+  then buoys = 2
+  then double shot = no | yes
 
 # ---- losing a ship
 # A lost ship takes the run, the double shot and the cannon with it.
@@ -306,34 +312,31 @@ rule A lost ship takes the run, the double shot and the cannon with it
   then double shot = no
   then cannon = 0
 
-rule The next ship comes after a second and a half, where the last one was, and is safe for two
+rule The next ship comes after a second and a half, where the last one was
   when point right = 1
   when bolt hits you
-  wait 1.3
-  then flying = no
-  wait 0.2
-  then flying = yes
+  wait 1.3 | 1.5
+  then flying = no | yes
   then ship ~ 3
-  when bolt hits you
-  then lives = 2
-  wait 2
-  when bolt hits you
-  then lives = 2
-  wait 0.3
-  when bolt hits you
-  then lives = 1
 
-rule A shield takes one hit, and leaves a second to get clear
+rule The next ship is safe for two seconds
+  when bolt hits you
+  wait 3.5 | 3.8
+  when bolt hits you
+  then lives = 2 | 1
+
+rule A shield takes one hit
   given shield
   when bolt hits you
   then lives = 3
   then shield = no
-  wait 1
+
+rule A broken shield leaves a second to get clear
+  given shield
   when bolt hits you
-  then lives = 3
-  wait 0.3
+  wait 1 | 1.3
   when bolt hits you
-  then lives = 2
+  then lives = 3 | 2
 
 rule An extra ship comes at twenty thousand points, and every fifty thousand after
   given score = 19900 | 69900 | 119900
@@ -404,7 +407,7 @@ rule Hitting the rocks too often is no answer
   when shoot flights = 0
   then score = 2000 | 0
 
-rule The fourth friend's blanket slows one wave by a quarter
+rule The fourth friend's blanket slows a wave by a quarter
   given wave = 12
   when clear the wave
   when shoot flights = 0
@@ -412,6 +415,13 @@ rule The fourth friend's blanket slows one wave by a quarter
   when press
   then wave = 13
   then pace ~ 0.854
+
+rule The blanket is gone with the next wave
+  given wave = 12
+  when clear the wave
+  when shoot flights = 0
+  wait 2
+  when press
   when clear the wave
   wait 0.1
   then wave = 14
@@ -446,32 +456,10 @@ rule From the second wave a swirl shoots on its way in
 # ---- the end
 # Losing the last ship is not the end of the trip, only of the one-coin prize.
 
-rule The last ship lost, there are nine seconds to go on from the same wave
-  given wave = 5
-  given score = 700
-  given lives = 1
-  when bolt hits you
-  then lives = 0
-  wait 0.5
-  when press
-  then lives = 0
-  wait 0.5
-  when press
-  then lives = 3
-  then wave = 5
-  then score = 0
-
-rule Let that pass, and a press two seconds later starts from the beginning
-  given wave = 5
-  given lives = 1
-  when bolt hits you
-  wait 9.2
-  when press
-  then lives = 0
-  wait 2
-  when press
-  then lives = 3
-  then wave = 1
+shares second chance
+  where place is wave
+  where lose the game is given lives = 1; when bolt hits you
+  where full is 3
 
 rule Home on one coin is worth twenty thousand
   given wave = 24
