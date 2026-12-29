@@ -188,9 +188,16 @@ rule A saucer fires its first shot after half its wait, and then once every full
   wait 0.65 | 0.75 | 2 | 2.2
   then saucer shots = 0 | 1 | 0 | 1
 
-rule A large saucer aims roughly, a small one truly
-  when large saucer shoots | small saucer shoots
-  then aim off <= 20.1 | 2.4
+rule The better its AI, the truer a large saucer aims; a small one always does
+  given chill | sharp | wicked | chill
+  when large saucer shoots | large saucer shoots | large saucer shoots | small saucer shoots
+  then aim off <= 34.5 | 20.1 | 9.2 | 2.4
+
+rule CHILL saucers are as keen as two waves before, WICKED ones as three waves on
+  given chill | sharp | wicked
+  given wave = 3
+  then seconds between saucer shots ~ 1.4 | 1.16 | 0.8
+  then latest saucer <= 18 | 15.6 | 12
 
 rule A saucer's shots are slower than yours, and gone in under a second
   when large saucer shoots

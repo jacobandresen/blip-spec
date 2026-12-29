@@ -339,6 +339,14 @@ rule The skull goes straight through everything at the dragon, faster all the ti
   wait 6
   then skull is at the dragon = yes
 
+rule The better their AI, the faster the monsters, and the surer they come for the dragon
+  given chill | sharp | wicked
+  then pace = 0.68 | 0.8 | 0.96
+  then leaps toward the dragon in a hundred >= 40 | 65 | 88
+  then leaps toward the dragon in a hundred <= 60 | 85 | 100
+  then walks turned toward the dragon in a hundred >= 0 | 7 | 50
+  then walks turned toward the dragon in a hundred <= 12 | 25 | 70
+
 rule Later rounds are faster, and hold a catch for less time, up to the fifth
   given round = 1 | 2 | 3 | 4 | 5 | 14
   then pace = 0.8 | 0.84 | 0.88 | 0.92 | 0.96 | 0.96

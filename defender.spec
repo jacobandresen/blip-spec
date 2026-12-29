@@ -132,6 +132,18 @@ rule At most four bombs fall at once
   when bombs fall = 9
   then bombs = 4
 
+rule CHILL invaders take a third longer between bombs
+  given chill | sharp | wicked
+  given wave = 2
+  then seconds between bombs >= 0.62 | 0.47 | 0.47
+  then seconds between bombs <= 1.84 | 1.38 | 1.38
+
+rule WICKED invaders drop every other bomb from right above the cannon
+  given chill | sharp | wicked
+  given across = 0.4
+  then bombs from above you in a hundred >= 0 | 0 | 40
+  then bombs from above you in a hundred <= 30 | 30 | 75
+
 rule A shot and a bomb each take a block out of a shield
   when shoot shield | bomb hits shield
   then shield blocks = 47

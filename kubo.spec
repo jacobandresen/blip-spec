@@ -311,6 +311,19 @@ rule A die is gone after five bounces, or off the foot of the board
   wait 1.2
   then dangers = 0
 
+rule A WICKED die bounces to the nearest hero's side, a CHILL one away from it
+  given chill | wicked
+  given row = 6
+  given column = 2
+  given die on the start
+  wait 1.8
+  then danger hops away = 6 | 3
+
+rule CHILL dangers are as slow as a time round less, WICKED ones as fast as one more
+  given chill | sharp | wicked
+  given stage = 14
+  then dangers speed ~ 0.85 | 1 | 1.15
+
 # shadow
 
 rule A shadow shows at the start for a second, four hops behind

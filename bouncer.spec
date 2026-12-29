@@ -150,6 +150,12 @@ rule Breaking every brick brings the next level after a pause
   wait 1.6
   then level = 2 | 4
 
+rule The ball is the opponent: the better its AI, the quicker it starts and the faster it gets
+  given chill | sharp | wicked
+  then pace ~ 0.4375 | 0.5 | 0.5625
+  when break = 40
+  then pace ~ 0.75 | 0.875 | 0.969
+
 rule A level starts with a new wall, the ball waiting at the first pace
   given bricks = 1
   when break

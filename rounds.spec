@@ -168,6 +168,12 @@ rule A dog chases the bike for two and a half seconds
   wait 3.4 | 3.7
   then it chases = yes | no
 
+rule The better its AI, the faster a dog runs
+  given chill | sharp | wicked
+  when dog wakes
+  wait 1.1
+  then it runs ~ 0.95 | 1.2 | 1.4
+
 rule A paper thrown near a dog is worth more to it than the bike
   when dog wakes
   wait 1

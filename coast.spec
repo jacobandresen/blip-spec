@@ -217,6 +217,14 @@ rule A car takes a second to change lanes
   wait 2.7
   then its lane = 3
 
+rule The better their AI, the sooner drivers change lanes again
+  given chill | sharp | wicked
+  given another car far ahead
+  when it wants to change lanes
+  wait 2.7
+  then it keeps to its lane for >= 4 | 2.6 | 1.2
+  then it keeps to its lane for <= 12.3 | 8.2 | 4.1
+
 rule A signalling car waits as long as you are beside it
   given another car far ahead
   when it wants to change lanes

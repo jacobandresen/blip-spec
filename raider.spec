@@ -205,9 +205,15 @@ rule The second and third level bring bigger and craftier attacks
   then pincers come = no | no | yes
   then pairs from behind come = no | no | yes
 
-rule An ace sees about half the bursts coming and rolls out of the way
+rule The better their AI, the sooner a plane's guns are ready again
+  given chill | sharp | wicked
+  then a fighter's guns rest >= 1.6 | 1.18 | 0.88
+  then a fighter's guns rest <= 3.4 | 2.48 | 1.86
+
+rule An ace sees some of the bursts coming, the more the better its AI, and rolls out of the way
+  given chill | sharp | wicked
   when many bursts at an ace
-  then dodges in ten ~ 5.5
+  then dodges in ten ~ 3 | 5.5 | 8
 
 rule An ace from behind is called a second and a half before it comes, and pays four hundred more
   when ace from behind is called

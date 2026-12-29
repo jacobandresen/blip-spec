@@ -387,6 +387,11 @@ rule The opponents think faster and guard better the higher up they are
   then other thinks again after <= 0.6 | 0.36
   then heavy blows guarded in a hundred ~ 22 | 88
 
+rule The better their AI, the more the opponents gain on the way up; the first is as easy at every level
+  given chill | sharp | wicked | chill | sharp | wicked
+  given fight = 1 | 1 | 1 | 13 | 13 | 13
+  then heavy blows guarded in a hundred ~ 22 | 22 | 22 | 73 | 88 | 99
+
 rule Two rounds won lead to the next fight, and two lost to an offer to go on
   given rounds won = 1 | 0
   given rounds lost = 0 | 1

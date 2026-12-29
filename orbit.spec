@@ -147,6 +147,10 @@ rule A dive passes the ring in three seconds, and the foe comes round again
   then diving = no
   then foes = 1
 
+rule The better their AI, the more often they dive
+  given chill | sharp | wicked
+  then seconds between dives ~ 3.33 | 2.5 | 1.88
+
 rule A diver fires once, while it is still deep
   when foe dives
   wait 1.5
@@ -158,6 +162,12 @@ rule A bolt flies straight out and takes over a second
   then lives = 3
   wait 0.2
   then lives = 2
+
+rule A bolt that comes an hour aside misses, but a WICKED one bends toward the ship
+  given chill | sharp | wicked
+  given bolt an hour aside = 0.34
+  wait 1.4
+  then lives = 3 | 3 | 2
 
 rule The last five dive twice as often, and fewer dive while swirls still come
   given wave = 1 | 24

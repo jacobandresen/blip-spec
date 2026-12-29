@@ -180,6 +180,14 @@ rule A rival turns away from a wall
   wait 2
   then rival in = yes
 
+rule The better their AI, the farther ahead the rivals see
+  given chill | sharp | wicked
+  given round = 2
+  when rival faces wall
+  when rival turns
+  then rival from wall >= 0.02 | 0.03 | 0.08
+  then rival from wall <= 0.075 | 0.105 | 0.16
+
 rule The first rounds' rivals see less far ahead
   given round = 1 | 2 | 3
   when rival faces wall

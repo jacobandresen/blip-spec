@@ -32,6 +32,11 @@ rule The snake steps faster each level, down to a limit
   when step = 6
   then time ~ 1.08 | 1.02 | 0.78 | 0.48 | 0.42 | 0.42
 
+rule CHILL steps as two levels before, WICKED as two levels on
+  given chill | sharp | wicked
+  when step = 6
+  then time ~ 1.2 | 1.08 | 0.96
+
 # ---- steering
 # Steering forgives quick hands: turns made faster than the snake steps are kept, and none can kill it outright.
 
@@ -124,6 +129,12 @@ rule The mouse pays fifty points for each level, and is no meal
   then score = 50 | 200
   then length = 4
   then mouse = no
+
+rule The better its AI, the farther off the mouse sees a head and the sooner it runs
+  given chill | sharp | sharp | wicked
+  given mouse ahead = 4 | 4 | 9 | 9
+  wait 0.6
+  then mouse hops = 0 | 1 | 0 | 1
 
 rule The mouse runs from a head within five cells, a cell at a time
   given mouse ahead = 4 | 9

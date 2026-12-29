@@ -10,6 +10,7 @@
 # serving               the ball lies in the middle, waiting for a press
 # hit = n               the left bat, held still, returns the ball with its middle n times
 # hit at = p            it returns it once, p of the bat's height below its middle
+# computer hits         the computer returns a flat ball
 game Rally
 goal left score
 risk right score rises
@@ -156,26 +157,54 @@ rule Another match starts level
   then left score = 0
 
 # ---- the computer's bat
-# The computer can be beaten: it is slow, rests in the middle, and does not hit the ball true.
+# The computer can be beaten at every level of AI: even the WICKED one is slower than the player, so a ball far enough from its bat
+# gets past.
 
-rule The computer follows a ball that comes to it, at under half a player's speed
+rule The computer goes for a ball that comes to it, the faster the better its AI, and never as fast as a player
+  given chill | sharp | wicked
   given right bat = 0.9
   given ball at = 0.1
-  given ball across = 0.3
-  wait 0.5
-  then right bat ~ 0.76
+  given ball across = 0.2
+  wait 1.4
+  then right bat ~ 0.504 | 0.449 | 0.34
 
 rule The computer drifts to the middle, at half that, while the ball goes away
   given right bat = 0.9
   given ball at = 0.1
   given ball across = -0.3
   wait 0.5
-  then right bat ~ 0.83
+  then right bat ~ 0.82
   then right bat > 0.8
 
-rule The computer aims up to a third of a bat off the middle
+rule The CHILL AI only follows the ball
+  given chill
+  given ball at = 0.8
+  given ball drift = 0.8
+  given ball across = 0.4
+  wait 0.4
+  then right bat > 0.58
+
+rule The SHARP and WICKED AIs go where the ball will arrive, bounces and all
+  given sharp | wicked
+  given ball at = 0.8
+  given ball drift = 0.8
+  given ball across = 0.4
+  wait 0.4
+  then right bat < 0.52
+
+rule The computer takes the ball up to a third of a bat off the middle, the WICKED one a little farther
+  given chill | sharp | wicked
   when hit
-  then computer aims off <= 0.35
+  then computer aims off <= 0.35 | 0.35 | 0.45
+
+rule The WICKED AI sends the ball away from the player
+  given wicked
+  given left bat = 0.2
+  when computer hits
+  then ball drift > 0
+  given left bat = 0.8
+  when computer hits
+  then ball drift < 0
 
 rule With a second player the computer leaves the bat alone
   given players = 2

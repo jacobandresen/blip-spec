@@ -120,6 +120,18 @@ rule Monsters on patrol go straight on, each at its own pace
   wait 3.1
   then monster went = 6 | 7 | 5 | 0
 
+rule CHILL monsters take a quarter longer over a step
+  given chill | sharp | wicked
+  given roaming imp
+  wait 2.8
+  then monster went = 4 | 5 | 5
+
+rule A wall turns a WICKED monster toward the wizard
+  given wicked
+  given roaming imp
+  wait 11.5
+  then lives = 2
+
 rule The last monsters left are quicker
   given roaming imp
   given monsters at first = 1 | 4

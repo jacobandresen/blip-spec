@@ -98,6 +98,8 @@ below its table.
   helps most where the next thing is farther off than the player looks ahead: Bubbler's good player scores half as much again.
 - **Making a press cost a trifle**, 0.005 of a good moment: a plan of 2.5 s does not see that the papers run out. Rounds' good player scores half as much again or more, and no
   other game changes for certain (LOG 31). Twice as much took a third from Warlock (LOG 19).
+- **Making a danger come after you, to make a game harder.** Orbit's shots that bend toward the ship halved how far a quick player got. More shots, more divers, better aim and
+  up to half as much speed again had hardly shown (LOG 40). It is the hunter against the rocks once more, now in a real game.
 - **Measuring in the real games.** A number counts when the game itself was played.
 - **Trying whole stretches of one move.** The planner changes a stretch of its plan at a time, not single moves: better in five of six games (LOG 6).
 
@@ -128,6 +130,7 @@ below its table.
 ## Open
 
 - Is mashing too good early in Brawler? On the first rung it wins as much as the bot. That is a matter for the game, not the measure.
+- Are the three levels of AI far enough apart in Warlock, Raider, Rounds, Coast and Brawler? Two minutes of the slow player show nothing (LOG 40).
 - Serpent's person scores next to nothing (70 to 87, where a good player has over 500): 12 plans are too few to find a meal.
 - Blip's fun report and this one define skill, close and difficulty a little differently. There should be one definition.
 - A minute or two of play says nothing about the hundredth game.

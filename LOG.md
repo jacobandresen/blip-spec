@@ -364,3 +364,28 @@ What was asked, what was done, what came of it. Newest last. What is settled mov
 
     Defender only begins gently, as it should. Orbit, Raider, Bubbler and Warlock stay easy for a person who sees a quarter of a second late; Bubbler is meant to. The eight others take 0.5 to 2.5 a minute all along.
     The versions agree no better on five minutes (0.82), as their later levels differ, so a minute stays the rule, and `--secs 300` asks about the rest.
+40. **Three levels of AI, CHILL, SHARP and WICKED, in every game.** The person played Blip's games for two minutes, three times (lives lost a minute / points a minute; three seeds, so half a life is nothing):
+
+    | | chill | sharp | wicked |
+    |---|---|---|---|
+    | adder | 0.83 / 4767 | 1.17 / 4358 | 0.67 / 3017 |
+    | bouncer | 0.33 / 10067 | 0.50 / 12643 | 1.50 / 6583 |
+    | defender | 0.17 / 59388 | 0.17 / 41310 | 0.50 / 36122 |
+    | meteors | 0.83 / 5320 | 1.33 / 9148 | 1.50 / 7920 |
+    | serpent | 1.67 / 253 | 2.17 / 90 | 1.83 / 63 |
+    | kubo | 1.33 / 1987 | 1.83 / 1723 | 1.83 / 2557 |
+    | warlock | 0.17 / 6883 | 0.50 / 6592 | 0.33 / 8250 |
+    | bubbler | 0.00 / 39960 | 0.00 / 66962 | 0.00 / 63605 |
+    | raider | 0.17 / 74720 | 0.00 / 44433 | 0.17 / 40895 |
+    | rounds | 1.17 / 2558 | 0.67 / 3533 | 0.33 / 2633 |
+    | coast | 1.33 / 59697 | 1.67 / 56934 | 0.50 / 69866 |
+    | brawler | 0.00 / 46790 | 0.00 / 46833 | 0.00 / 42875 |
+
+    Bouncer, Defender and Serpent get harder as they should, and Adder pays less. **Warlock, Raider, Rounds, Coast and Brawler show no difference this player can see**: either two minutes are too short, or their WICKED is
+    too mild. Not settled.
+
+    Rally's new bat (SHARP) costs it 0.04 in Blip's own fun report (0.52 to 0.48): a better opponent gives fewer points away, and points are what skill is measured by.
+
+    Orbit was the lesson. On WICKED its foes first dived more often, one more at a time, with an extra bolt, aimed at where the ship would be: a bot of 150 ms reaction still got home in three runs of four. A quarter to a half
+    more speed and fans of three or five bolts changed no more for the person. Bolts that bend toward the ship, a radian a second where the ship flies 3.2, did: the bot now ends at wave 12 of 24 (24 on SHARP), one of 250 ms at
+    the fifth (20). At 1.6, with four more bolts, that slow one ended at the third.

@@ -84,7 +84,7 @@ To a spec, a version of a game is a state that can be started, changed and asked
 
 | Operation | Gives |
 |---|---|
-| `start(seed)` | the state at the start of a new game, whose chances follow from the seed |
+| `start(seed, level)` | the state at the start of a new game against that level of AI (4.7), whose chances follow from the seed |
 | `given(state, fact, value)` | the state with the fact made so, or *unknown* |
 | `when(state, act, value)` | the state after the player or the game has done something, or *unknown* |
 | `wait(state, seconds)` | the state after the game has run on |
@@ -105,7 +105,7 @@ steps, cells, points, lives, or shares from 0 to 1; never in pixels, frames or a
 
 ### 4.4 Keeping a block
 
-A game keeps a block when it keeps every case of it with each of three seeds. For one case and one seed, begin with `start(seed)` and take the steps in the order they are
+A game keeps a block when it keeps every case of it with each of three seeds. For one case and one seed, begin with `start(seed, level)` and take the steps in the order they are
 written:
 
 | Step | Does |
@@ -150,6 +150,17 @@ scene Lamplight
 
 A `rule` and a `scene` mean the same. A rule is named by the promise it makes, for the whole game; a scene by the one level, stage or place it describes. Only
 rules count as things to learn ([FUN.md](FUN.md)).
+
+### 4.7 Levels of AI
+
+`given chill`, `given sharp` and `given wicked` are the same three facts in every spec: how well the computer's side of the game thinks. A player chooses before the game
+starts, so the level is that of `start`, wherever in the case the step stands; a case that names none is at `sharp`.
+
+| Level | Is |
+|---|---|
+| `chill` | for a first game |
+| `sharp` | the game as every other rule describes it |
+| `wicked` | really hard, but there to be beaten: a danger still shows itself as long as on the others |
 
 ## 5. Shared rules
 
