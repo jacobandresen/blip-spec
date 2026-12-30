@@ -11,23 +11,20 @@
 //
 // Without names: all of them.
 
-import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { tuner } from '../lib/ai/index.mjs';
 import { long, overlaps } from '../lib/check.mjs';
 import { measure, pulls, WEIGHTS } from '../lib/measure.mjs';
-import { cuteness, parse, share, SIGNS } from '../lib/parse.mjs';
+import { cuteness, SIGNS } from '../lib/parse.mjs';
+import { GAMES, read } from '../lib/files.mjs';
 import { pipe } from '../lib/pipe.mjs';
 
-const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const [command, ...names] = process.argv.slice(2);
 const option = (name, otherwise) => { const at = names.indexOf(name); return at < 0 ? otherwise : names.splice(at, 2)[1]; };
 const seeds = option('--seeds', '1,2,3').split(',').map(Number), secs = Number(option('--secs', 60)), tries = Number(option('--tries', 100)), from = option('--games');
 
-const text = (name) => readFileSync(path.join(ROOT, `${name}.spec`), 'utf8');
-const read = (name) => parse(share(text(name), (shared) => text(`shared/${shared}`)));
-const games = readdirSync(ROOT).filter((f) => f.endsWith('.spec')).map((f) => path.basename(f, '.spec')).filter((name) => !names.length || names.includes(name)).sort();
+const games = GAMES.filter((name) => !names.length || names.includes(name));
 const table = (head, rows) => console.log([head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n'));
 
 function check() {
@@ -35,8 +32,8 @@ function check() {
     const said = [];
     try {
       const spec = read(name);
-      for (const o of overlaps(spec)) said.push(`line ${o.line}: checks ${o.fact} just as line ${o.other} does`);
-      for (const l of long(spec)) said.push(`line ${l.line}: "${l.name}" takes ${l.steps} steps: more than one promise?`);
+      for (const o of overlaps(spec)) said.push(`${o.at}: checks ${o.fact} just as ${o.other} does`);
+      for (const l of long(spec)) said.push(`${l.at}: "${l.name}" takes ${l.steps} steps: more than one promise?`);
     } catch (e) { said.push(e.message); }
     if (said.length) process.exitCode = 1;
     console.log(`${said.length ? 'FAIL' : 'ok  '} ${name}${said.map((s) => `\n  ${s}`).join('')}`);

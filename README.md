@@ -1,11 +1,11 @@
 # blip-spec: games as rules anyone can read, play and weigh
 
-What each of fourteen arcade games does, as a text file: rules in words and numbers that every version keeps, and that players who
+What each of thirteen arcade games does, as pages of Markdown: rules in words and numbers that every version keeps, and that players who
 know nothing of the game can learn it from. A change to a game starts here, in its own spec.
 
 | Step | Do |
 |---|---|
-| Promise | write the rule in `<game>.spec`: one promise, as an example with numbers |
+| Promise | write the rule in `games/<game>/rules.md`: one promise, as an example with numbers |
 | Build | make every version of the game keep it: its own tests play every rule |
 | Weigh | `node tools/spec.mjs fun --games <module> <game>` plays the real game, before and after: is the fun worth what there is to learn? ([FUN.md](FUN.md)) |
 | Tune | `node tools/spec.mjs tune --games <module> <game>` tries the values its `tune` lines name, and says which are the most fun; the rule then says the one chosen, for every version |
@@ -22,25 +22,27 @@ its own code; nothing here knows how a version is built.
 A spec never mentions how a version is built: no pixels, key names, frame counts, sounds, colours or function names. Say
 seconds, steps, cells, shares of the field, points, lives.
 
-A spec is easy to read. Its first line is a comment that sums up the game in one sentence; each section starts with one
-on what its rules are for; and the rules' names alone, read in order, tell how the game is played.
+A spec is easy to read. It begins with one sentence that sums up the game; each part begins with one on what its rules are for; and the rules'
+names alone, read in order, tell how the game is played. The levels are drawings in a file of their own, `levels.md`, which a version or an editor can take
+them from.
 
 To change a rule: change it here, make the versions keep it from your checkout, tag a release, and let them name it. To add a game: write
-`<game>.spec`, then in each version the test that connects its words to the code.
+`games/<game>/rules.md`, then in each version the test that connects its words to the code.
 
 ## The format
 
-```spec
-game Serpent
+```markdown
+### A meal pays ten points for each level
 
-rule A meal pays ten points for each level
-  given level = 1 | 2 | 7
-  when eat
-  then score = 10 | 20 | 70
+| given level | when | then score |
+|------------:|------|-----------:|
+|           1 | eat  |         10 |
+|           2 | eat  |         20 |
+|           7 | eat  |         70 |
 ```
 
-`given` sets the scene, `when` does something, `wait` lets time pass and `then` says what must now be so. Values set apart by `|` play the rule once
-for each. A `scene` draws the map of one level. **[FORMAT.md](FORMAT.md) is the exact description**: the grammar, what it means, and what a version of a game must do.
+`given` sets the scene, `when` does something, `wait` lets time pass and `then` says what must now be so. Each row plays the rule once, from left to right; a rule
+with one case is a list of the same steps. **[FORMAT.md](FORMAT.md) is the exact description**: the grammar, what it means, and what a version of a game must do.
 
 A rule makes one promise, and no two rules promise the same. Look in `shared/` before writing a rule about something every arcade game has.
 
