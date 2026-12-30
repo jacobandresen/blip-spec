@@ -33,9 +33,11 @@ rule The snake steps faster each level, down to a limit
   then time ~ 1.08 | 1.02 | 0.78 | 0.48 | 0.42 | 0.42
 
 rule CHILL steps as two levels before, WICKED as two levels on
-  given chill | sharp | wicked
+  given chill | chill | wicked | wicked
+  given level = 13 | 14 | 9 | 10
   when step = 6
-  then time ~ 1.2 | 1.08 | 0.96
+  then time >= 0.47 | 0.41 | 0.47 | 0.41
+  then time <= 0.49 | 0.44 | 0.49 | 0.44
 
 # ---- steering
 # Steering forgives quick hands: turns made faster than the snake steps are kept, and none can kill it outright.
@@ -93,6 +95,11 @@ rule Every fifth meal is a new level
 # ---- obstacles
 # Every level changes the shape of the meadow, but never springs a trap on a moving snake.
 
+rule Whoever makes straight for each meal without looking has about eight on the open meadow, and half as many among obstacles
+  given level = 1 | 2 | 4 | 8
+  then meals of a snake that does not look >=  6 | 2.4 | 2 | 2.5
+  then meals of a snake that does not look <= 13 | 6.5 | 6 | 6.5
+
 rule New obstacles can be seen before they can be hit
   when eat = 5
   then obstacles solid = no
@@ -130,16 +137,16 @@ rule The mouse pays fifty points for each level, and is no meal
   then length = 4
   then mouse = no
 
-rule The better its AI, the farther off the mouse sees a head and the sooner it runs
-  given chill | sharp | sharp | wicked
-  given mouse ahead = 4 | 4 | 9 | 9
-  wait 0.6
-  then mouse hops = 0 | 1 | 0 | 1
-
 rule The mouse runs from a head within five cells, a cell at a time
-  given mouse ahead = 4 | 9
+  given mouse ahead = 8 | 9      # the head is three steps nearer when the mouse looks up
   wait 0.6
   then mouse hops = 1 | 0
+
+rule A CHILL mouse looks up later and sees three cells, a WICKED one sooner and seven
+  given chill | chill | wicked | wicked
+  given mouse ahead = 6 | 7 | 9 | 10
+  wait 0.75 | 0.75 | 0.45 | 0.45
+  then mouse hops = 1 | 0 | 1 | 0
 
 # ---- the shears
 # A long snake gets a chance to be shorter, and so to live longer.

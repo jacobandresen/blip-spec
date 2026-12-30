@@ -197,6 +197,11 @@ rule The computer takes the ball up to a third of a bat off the middle, the WICK
   when hit
   then computer aims off <= 0.35 | 0.35 | 0.45
 
+rule Whoever never misses has the point after six returns from CHILL, ten from SHARP and under two dozen from WICKED
+  given chill | sharp | wicked
+  then returns until the computer misses >= 4.7 |  7.5 | 12
+  then returns until the computer misses <= 7.3 | 13.5 | 26
+
 rule The WICKED AI sends the ball away from the player
   given wicked
   given left bat = 0.2

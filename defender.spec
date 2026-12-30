@@ -111,6 +111,11 @@ rule At the edge the block drops and turns back
   then invaders go = left
   then they sank ~ 0.0208
 
+rule Left alone, the first wave's block sinks seven times in half a minute
+  given invaders march
+  wait 5 | 30
+  then they sank ~ 0.0208 | 0.146
+
 rule Invaders that reach the ground end the game, however many cannons are left
   given lives = 3
   when invaders land
@@ -132,11 +137,11 @@ rule At most four bombs fall at once
   when bombs fall = 9
   then bombs = 4
 
-rule CHILL invaders take a third longer between bombs
-  given chill | sharp | wicked
+rule CHILL invaders take a third longer between bombs, WICKED ones no less than SHARP
+  given chill | wicked
   given wave = 2
-  then seconds between bombs >= 0.62 | 0.47 | 0.47
-  then seconds between bombs <= 1.84 | 1.38 | 1.38
+  then seconds between bombs >= 0.62 | 0.47
+  then seconds between bombs <= 1.84 | 1.38
 
 rule WICKED invaders drop every other bomb from right above the cannon
   given chill | sharp | wicked
@@ -150,10 +155,20 @@ rule A shot and a bomb each take a block out of a shield
   then shots = 0
   then bombs = 0
 
+rule A bomb falls between two shields if there is room for it, and only then
+  when bomb falls at = 0.46 | 0.465 | 0.535 | 0.54
+  then shield blocks = 47 | 48 | 48 | 47
+  then lives = 3 | 2 | 2 | 3
+
 rule Invaders low enough go through the shields
   when invaders reach the shields
   then shield blocks < 48
   then lives = 3
+
+rule Whoever just stands in the middle is hit, sooner on each wave to the fifth, and WICKED invaders halve the time
+  given sharp | sharp | sharp | sharp | wicked | wicked
+  given wave =                           1 |   2 |   3 |   5 | 1 | 3
+  then seconds you last standing still ~ 13 | 8.9 | 7.8 | 5.75 | 7 | 4.2
 
 rule A new wave has new shields
   given shield blocks = 5
@@ -170,6 +185,15 @@ rule A bomb costs a cannon, and play stops for two and a half seconds
   wait 0.2
   then playing = yes
   then bombs = 0
+
+rule What was coming down on the lost cannon does not wait for the next one
+  given wave = 3
+  when diver comes | ray comes
+  wait 1.9
+  when bomb hits you
+  wait 2.6
+  then diver = no
+  then saucer = no
 
 rule The next cannon cannot shoot for its first second
   given invaders = 1
@@ -197,6 +221,18 @@ rule A saucer drops one bomb, half way
   when saucer comes
   wait 2.9 | 3.1
   then saucer bombs = 0 | 1
+
+rule Its bomb falls on when the saucer has left
+  when saucer comes
+  wait 6.8
+  then saucer = no
+  then lives = 2
+
+rule A saucer that is shot takes its bomb with it
+  when saucer comes
+  wait 3.1
+  when shoot saucer
+  then saucer bombs = 0
 
 rule A saucer pays fifty to three hundred, and is no part of a run
   given hits in a row = 9
@@ -227,6 +263,15 @@ rule The ray charges for nearly two seconds, and then burns all below
   wait 3.5 | 3.8
   then lives = 3 | 2
   then invaders <= 50 | 49
+
+rule The ray burns out in less than half a second, and the saucer with it: only the invaders it burned pay
+  given wave = 2
+  when ray comes
+  wait 1.9
+  when right = 0.5
+  wait 1.5 | 1.9
+  then saucer = yes | no
+  then score = 360             # two columns
 
 rule A charging ray no longer follows: get out from under it
   given wave = 2
@@ -302,10 +347,10 @@ rule Divers come from the third wave on, every seven to twelve seconds
 
 rule The last five never dive
   given wave = 3
-  given invaders = 5
+  given invaders = 5 | 6
   given next dive = 0
-  wait 30
-  then dives = 0
+  wait 60
+  then dives = 0 | 1
 
 # ---- the mothership
 # Every fifth wave the block is only the doorway.
@@ -316,11 +361,11 @@ rule Every fifth wave a mothership comes when the block is gone
   then mothership = no | yes | no | yes
 
 rule Each mothership is tougher, faster and quicker to shoot than the last
-  given wave = 5 | 10 | 15 | 20 | 50
+  given wave = 5 | 10 | 15 | 30 | 50
   when mothership comes
-  then hits it takes = 16 | 24 | 32 | 40 | 88
-  then mothership speed ~ 0.1625 | 0.192 | 0.221 | 0.25 | 0.425
-  then seconds between volleys ~ 1.05 | 0.96 | 0.87 | 0.78 | 0.42
+  then hits it takes = 16 | 24 | 32 | 56 | 88
+  then mothership speed ~ 0.1625 | 0.192 | 0.221 | 0.308 | 0.425
+  then seconds between volleys ~ 1.05 | 0.96 | 0.87 | 0.6 | 0.42
 
 rule A mothership drops three bombs at a time, the first after a moment
   given wave = 5

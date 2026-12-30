@@ -7,6 +7,8 @@
 # In a rule Ryuka meets Brutus, who stands still and within reach unless the rule says otherwise. Damage is health lost;
 # most have about a hundred. A quick blow is one thrown alone, a run is several with no pause.
 # other            the opponent
+# close            as near as two bodies get
+# apart            from the middle of one to the middle of the other, in Ryuka's heights
 # strong trick     a trick done with its own move of the stick; with both buttons at once it is weak
 game Brawler
 goal points
@@ -40,10 +42,28 @@ rule A blow out of a jump hurts more than one from the ground
   when jump punch | jump kick
   then damage = 9 | 13
 
-rule The flying kick crosses a third of the stage
+rule The harder the blow, the longer it leaves the other reeling
+  when low punch | low kick | high punch | high kick
+  wait 0.4
+  then other reels for ~ 0.2 | 0.233 | 0.267 | 0.367
+
+rule A blow that lands drives the two apart, and so does one that is guarded
+  given a step apart
+  given other does nothing | other does nothing | other guards crouching
+  when low punch | high kick | low kick
+  wait 0.3
+  then apart ~ 0.74 | 0.74 | 0.7
+
+rule The flying kick crosses a third of the stage, and is no quicker than the other strong ones
   given distance = 0.33
   when flying kick
   then damage = 15
+  then hits after ~ 0.233
+
+rule A flying kick is half a second in the air
+  given nobody near
+  when flying kick
+  then was in the air ~ 0.5
 
 rule A jump lasts a little under a second, and cannot be steered on the way
   when jump and hold toward
@@ -55,19 +75,39 @@ rule A blow pressed a moment too soon comes as soon as it can, but is soon forgo
   when high kick with a low punch this long before its end = 0.1 | 0.3
   then another blow comes = yes | no
 
+# ---- two bodies
+# They take up room. A blow is thrown from arm's length, not from inside the other.
+
+rule Nobody walks through the other: two bodies stop two fifths of a height apart
+  given a step apart
+  when walk toward = 1
+  then apart ~ 0.4
+
+rule A flying kick does not go through a body, guarded or not
+  given close
+  given other does nothing | other guards standing
+  when flying kick
+  then is behind the other = no
+
+rule Whoever jumps toward somebody close goes over them and lands behind
+  given close
+  when jump toward
+  then is behind the other = yes
+  then apart >= 0.36
+
 # ---- guard and throw
 # The guard is to hold away from the other. It has to be at the right height.
 
 rule Guard standing against high blows and crouching against low ones
-  given other guards standing | other guards crouching
-  when high kick | sweep
+  given other guards standing | other guards crouching | other guards crouching
+  when high kick | sweep | low kick
   then damage = 0
-  when low kick | high punch
+  when low kick | high punch | high kick
   then damage > 0
 
 rule A throw goes through any guard, but only up close
   given other guards standing | other guards crouching | other guards standing
-  given distance = 0.07 | 0.07 | 0.1
+  given close | close | a step apart
   when low punch
   then damage = 18 | 18 | 5
 
@@ -139,7 +179,9 @@ rule With a quarter of the health left you hit a fifth harder
 rule A heavy blow leaves the other staggering, at half the pace, for a second and a half
   when low kick | high kick
   then other staggers = no | yes
-  wait 1.9
+  wait 1.1
+  then other staggers = no | yes
+  wait 0.4
   then other staggers = no
 
 rule Many blows in a short time make the other dizzy and helpless, once a round
@@ -147,7 +189,9 @@ rule Many blows in a short time make the other dizzy and helpless, once a round
   given other has been dizzy = no | no | yes
   when high kick
   then other is dizzy = no | yes | no
-  wait 1.7
+  wait 1
+  then other is dizzy = no | yes | no
+  wait 0.3
   then other is dizzy = no
 
 rule A fighter lies on the floor for a second, and cannot be hit there or while getting up
@@ -254,6 +298,32 @@ rule Gamma's jump kick shakes the floor and floors everybody who stands on it
   when jump kick
   then damage = 6
   then other on the floor = yes
+
+rule Any punch of Zenith's floors the other and sends them flying across the stage
+  given Zenith
+  given a step apart
+  when high punch
+  then other on the floor = yes
+  then damage = 27
+  wait 1
+  then apart >= 1.6
+
+rule Zenith does not begin a round with the laser: whoever just stands there has four seconds or more
+  given fight = 13
+  given chill | sharp | wicked
+  then seconds you last standing still >= 4.2
+  then seconds you last standing still <= 10
+
+rule The first opponent takes over a quarter of a minute to beat somebody who just stands there, at every level
+  given fight = 1
+  given chill | sharp | wicked
+  then seconds you last standing still >= 15
+  then seconds you last standing still <= 20
+
+rule The others take six seconds or more for it
+  given fight = 2 | 5 | 9 | 12
+  then seconds you last standing still >= 6
+  then seconds you last standing still <= 20
 
 rule Zenith's laser ends the round, but goes over whoever crouches
   given Zenith
@@ -387,10 +457,29 @@ rule The opponents think faster and guard better the higher up they are
   then other thinks again after <= 0.6 | 0.36
   then heavy blows guarded in a hundred ~ 22 | 88
 
+rule Whoever does nothing is hit before long
+  given fight = 1 | 5 | 13 | 5 | 13
+  given a step apart | a step apart | a step apart | other far away | other far away
+  given other thinks
+  wait 10
+  then was hit = yes
+
+rule The first opponent leaves whoever stays away alone for a while
+  given other far away
+  given other thinks
+  wait 4
+  then was hit = no
+
+rule No guard holds for long: the others have high blows, low ones and throws
+  given fight = 5 | 13 | 5 | 13
+  given other thinks
+  when guard standing | guard standing | guard crouching | guard crouching = 10
+  then was hit = yes
+
 rule The better their AI, the more the opponents gain on the way up; the first is as easy at every level
-  given chill | sharp | wicked | chill | sharp | wicked
-  given fight = 1 | 1 | 1 | 13 | 13 | 13
-  then heavy blows guarded in a hundred ~ 22 | 22 | 22 | 73 | 88 | 99
+  given chill | wicked | chill | wicked
+  given fight = 1 | 1 | 13 | 13
+  then heavy blows guarded in a hundred ~ 22 | 22 | 73 | 99
 
 rule Two rounds won lead to the next fight, and two lost to an offer to go on
   given rounds won = 1 | 0
@@ -449,6 +538,7 @@ rule After the third and sixth fights there are barrels to break for twenty seco
 rule The first five barrels stand in a row and take three light blows or two heavy ones
   given fight = 3
   when win the fight
+  then seconds left ~ 20
   when hit a barrel lightly | hit a barrel hard = 1
   then barrels broken = 0
   when hit a barrel lightly | hit a barrel hard = 2 | 1
@@ -496,7 +586,7 @@ rule In training every trick and the combo are done once, and then the ladder be
   then lessons left = 1
   when own combo
   then lessons left = 0
-  wait 3.1
+  wait 2.7
   then training is over = yes
   then fight = 1
 

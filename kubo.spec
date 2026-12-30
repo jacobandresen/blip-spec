@@ -5,6 +5,7 @@
 # apart touch at a corner on the maps. Rows and columns count from 1 at the map's top left.
 #
 # hop ... = n       that many hops that way, each to its end (a spring's throw and all)
+# tap ...           one way alone, let go at once; "roll from up to left" is a moment of up, of both, of left
 # given unlit = n   every cube is lit but n: the one down left of the hero, and the first of the rest, row by row
 # given die ...     a die that is already there, on the cube that way from the hero; "coming" is one still showing where
 #                   it will be. The same for shadow, moth, glitch and comet
@@ -41,6 +42,22 @@ rule A hop goes one row and one column
   when hop up left | hop up right | hop down left | hop down right
   then row = 2 | 2 | 4 | 4
   then column = 6 | 8 | 6 | 8
+
+rule One way alone hops to the corner clockwise of it, for whoever has no corners to push
+  given row = 3
+  given column = 7
+  when tap up | tap right | tap down | tap left
+  wait 0.4
+  then row = 2 | 4 | 4 | 2
+  then column = 8 | 8 | 6 | 6
+
+rule A second way a moment after the first makes one hop to the corner between them
+  given row = 3
+  given column = 7
+  when roll from up to left | roll from left to down | roll from right to up
+  wait 0.8
+  then row = 2 | 4 | 2
+  then column = 6 | 6 | 8
 
 rule A cube is lit by landing on it, and stays lit
   when hop down left
@@ -311,18 +328,17 @@ rule A die is gone after five bounces, or off the foot of the board
   wait 1.2
   then dangers = 0
 
-rule A WICKED die bounces to the nearest hero's side, a CHILL one away from it
-  given chill | wicked
+rule A die bounces to either side, a WICKED one always to the nearest hero's, a CHILL one always to the other
+  given chill | sharp | wicked
   given row = 6
   given column = 2
-  given die on the start
-  wait 1.8
-  then danger hops away = 6 | 3
+  then dice to your side in a hundred >= 0 | 40 | 100
+  then dice to your side in a hundred <= 0 | 60 | 100
 
 rule CHILL dangers are as slow as a time round less, WICKED ones as fast as one more
-  given chill | sharp | wicked
+  given chill | wicked
   given stage = 14
-  then dangers speed ~ 0.85 | 1 | 1.15
+  then dangers speed ~ 0.85 | 1.15
 
 # shadow
 
@@ -337,7 +353,7 @@ rule A shadow shows at the start for a second, four hops behind
 rule A shadow follows the hero's own hops
   when hop down left = 4
   when shadow comes
-  wait 3.3 | 3.9
+  wait 3.5 | 3.8
   then danger row >= 4
   then caught = no | yes
 
@@ -391,13 +407,24 @@ rule A comet shows its line for over a second, then streaks down it from the top
   wait 0.3
   then caught = yes
 
+rule Whoever hops off a comet's line while it shows is left alone
+  when comet comes
+  when hop down left
+  when hop down right
+  wait 1.5
+  then caught = no
+
+rule Whoever just stands at the start is found by comets alone
+  given stage =                           8 | 11 |   14
+  then seconds you last standing still ~ 60 | 20 | 17.6
+
 rule A comet is over the board in about a second
   given row = 6
   given column = 6
   when comet comes
-  wait 1.4
+  wait 2.2
   then dangers = 1
-  wait 1.2
+  wait 0.3
   then dangers = 0
   then caught = no
 
@@ -556,9 +583,9 @@ rule A hop starts the stage early
   then row = 2
 
 rule After the last stage they come again from the sixth, the dangers a little faster each time
-  given stage = 14 | 15 | 16 | 23 | 24
-  then cubes = 36 | 21 | 28 | 36 | 21
-  then dangers speed ~ 1 | 1.15 | 1.15 | 1.15 | 1.3
+  given stage = 14 | 15 | 16 | 23 | 24 | 60
+  then cubes = 36 | 21 | 28 | 36 | 21 | 21
+  then dangers speed ~ 1 | 1.15 | 1.15 | 1.15 | 1.3 | 1.9
 
 # ---- the bonus stage
 # A race against the clock, with nothing to lose.
@@ -595,7 +622,7 @@ rule A life is won at ten thousand points
 
 shares second chance
   where place is stage
-  where lose the game is given lives = 1; when hop up left
+  where lose the game is given lives = 1; when hop up left; wait 1.1
   where full is 3
 
 rule Going on finds the board as it was, and the hero at the top

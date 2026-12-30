@@ -73,7 +73,7 @@ A file that follows the grammar is well made when also:
 
 `node tools/spec.mjs check` asks for more, so that rules stay easy to read and do not overlap:
 
-6. no two rules check the same fact with the same operator after the same steps;
+6. no two rules check the same fact with the same operator after the same steps, `given sharp` being none (4.7);
 7. a rule in which another step follows a `then` has at most eight steps.
 
 ## 4. Meaning

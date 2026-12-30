@@ -8,6 +8,7 @@
 # rule says otherwise.
 # clock            the seconds left
 # extra points     all but those for the distance
+# aside            how far beside the car's middle a thing on the road lies
 game Coast
 goal score
 risk damage rises
@@ -219,11 +220,23 @@ rule A car takes a second to change lanes
 
 rule The better their AI, the sooner drivers change lanes again
   given chill | sharp | wicked
+  given lane = 2 | 2 | 3
   given another car far ahead
   when it wants to change lanes
   wait 2.7
   then it keeps to its lane for >= 4 | 2.6 | 1.2
   then it keeps to its lane for <= 12.3 | 8.2 | 4.1
+
+rule No car drives through another: whoever comes up behind brakes in time, and nobody appears inside anybody
+  given chill | sharp | wicked
+  then cars that drive through one another = 0
+
+rule CHILL drivers only get out of your way, SHARP ones change lanes as they like, and WICKED ones only get into it
+  given chill | chill | sharp | sharp | wicked | wicked
+  given lane = 2 | 3 | 2 | 3 | 2 | 3
+  given another car far ahead
+  when it wants to change lanes
+  then it signals = yes | no | yes | yes | no | yes
 
 rule A signalling car waits as long as you are beside it
   given another car far ahead
@@ -260,6 +273,11 @@ rule A knock starts the close passes again
 rule A postcard on the road is two thousand
   when drive over postcard
   then extra points = 2000
+
+rule The car takes along what it drives over, and nothing half a lane and more to its side
+  given aside =             0.4 |              0.56 |                 0.4 |                0.56
+  when        drive over bottle | drive over bottle | drive over postcard | drive over postcard
+  then extra points = 500 | 0 | 2000 | 0
 
 rule The first quarter mile is timed, and under seven and a half seconds pays a thousand
   when drive the quarter mile | drive the quarter mile with nitrous
@@ -316,6 +334,15 @@ rule Five stages make a trip, and a clean drive makes every one of them in time
   then stage = 11 | 12 | 13 | 14 | 15
   then clock > 0
   then the queen of the road passed = yes
+
+rule Whoever only holds the gas has wrecked the car within about a kilometre
+  then kilometres with only the gas down >= 0.8
+  then kilometres with only the gas down <= 1.1
+
+rule Whoever steers but neither brakes nor passes anybody does not reach the first checkpoint
+  given chill | sharp | wicked
+  then kilometres down the middle without the brake >= 1.5 | 1.5 | 0.7
+  then kilometres down the middle without the brake <= 3.1 | 3.1 | 1.5
 
 # ---- the stages
 # Fifteen, in five rows: one to begin, then two to choose from, up to five destinations.

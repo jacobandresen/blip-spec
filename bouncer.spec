@@ -13,6 +13,7 @@
 # break = n         it breaks n plain bricks of the bottom rows, without touching the bat
 # full wall = yes   every brick stands, and none is steel or a bomb
 # lose ball         a ball falls past the bat, once one is in play
+# aside             how far beside the middle of the bat a prize falls
 game Bouncer
 goal score
 risk lives
@@ -69,6 +70,10 @@ rule Where the ball lands on a still bat aims it
   then ball rising = yes
   then curving = none
 
+rule A ball that only touches the edge of the bat comes back, and one further out is lost
+  when fall past = 1.1 | -1.1 | 1.3 | -1.3
+  then ball rising = yes | yes | no | no
+
 rule The middle of a still bat sends the ball straight up, at its pace
   when land at = 0
   then ball lean <= 3
@@ -78,6 +83,8 @@ rule A moving bat drags the ball along and makes it curve that way
   when meet = right | left
   then ball angle ~ 12 | -12
   then curving = right | left
+  wait 0.7
+  then ball angle ~ 24.6 | -24.6
 
 rule The side walls turn the ball round
   given ball at = 0.9 | 0.1
@@ -150,6 +157,11 @@ rule Breaking every brick brings the next level after a pause
   wait 1.6
   then level = 2 | 4
 
+rule A bat that is always there breaks the first wall in a little over a minute, and later ones, with their bombs, sooner
+  given level = 1 | 2 | 4 | 8
+  then seconds a wall stands >= 55 | 38 | 40 | 36
+  then seconds a wall stands <= 95 | 62 | 70 | 60
+
 rule The ball is the opponent: the better its AI, the quicker it starts and the faster it gets
   given chill | sharp | wicked
   then pace ~ 0.4375 | 0.5 | 0.5625
@@ -185,7 +197,7 @@ rule A ball that breaks nothing for five seconds bends toward the nearest brick 
   given ball at = 0.2
   given ball height = 0.9
   given ball angle = -20
-  given time without a brick = 1 | 6
+  given time without a brick = 4.4 | 5
   wait 0.5
   then ball angle < -5 | 45
   then ball angle > -30 | 0
@@ -202,6 +214,11 @@ rule About three bricks in ten let something fall
   when break all = 60
   then prizes let fall >= 6
   then prizes let fall <= 32
+
+rule The bat catches a prize with any part of it, and none that falls beside it
+  given aside = 0.105 | 0.125
+  when catch wide
+  then bat width ~ 0.27 | 0.167
 
 rule A wide or a narrow bat lasts eight seconds
   when catch wide

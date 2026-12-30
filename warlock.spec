@@ -4,7 +4,7 @@
 # A chamber is fifteen tiles wide and thirteen high. Lengths are tiles, speeds tiles a second.
 #
 # Without monsters of its own a rule plays in the first chamber with nobody home, and a monster put there stands still
-# unless the rule says it roams. The wizard starts in the top left corner and looks right.
+# unless the rule says it roams, or that the chamber's own monsters are home. The wizard starts in the top left corner and looks right.
 # reveal           the light: it shows wraiths, cleans a stone beside the wizard, and calls the hounds
 # way down         the stairs out of the chamber
 # wards            what the Warlock must lose before he falls
@@ -71,7 +71,7 @@ rule Every monster falls to one bolt, and the harder ones pay more
 rule A bolt cast just after a reveal is a lance, which goes through every monster in line
   given imps in line = 3
   when reveal
-  wait 0.2 | 0.6
+  wait 0.3 | 0.5
   when bolt
   wait 0.8
   then monsters = 0 | 2
@@ -120,17 +120,26 @@ rule Monsters on patrol go straight on, each at its own pace
   wait 3.1
   then monster went = 6 | 7 | 5 | 0
 
+rule Monsters set out away from the wizard, and none is ever there in the first two and a half seconds of a chamber
+  given wicked
+  given chamber = 1 | 2 | 3 | 4 | 5 | 8 | 9 | 10 | 11 | 17
+  then seconds until the first is found, of many >= 2.5
+
 rule CHILL monsters take a quarter longer over a step
   given chill | sharp | wicked
   given roaming imp
   wait 2.8
   then monster went = 4 | 5 | 5
 
-rule A wall turns a WICKED monster toward the wizard
-  given wicked
-  given roaming imp
-  wait 11.5
-  then lives = 2
+rule Whoever just stands there is found, and sooner by WICKED monsters: every other wall turns them toward the wizard
+  given sharp | sharp | sharp | sharp | wicked | wicked | wicked | wicked | wicked
+  given chamber =                          1 |    2 |    4 |  10 |   1 |   2 |  3 |  5 |   8
+  then seconds you last standing still >= 12 | 11.5 |  9.5 |   7 | 8.3 |   7 | 22 | 17 | 5.8
+  then seconds you last standing still <= 16 |   16 |   12 |  10 |  11 | 9.5 | 40 | 33 |   8
+
+rule No monster steps where another stands, nor begins there
+  given chamber = 1 | 4 | 7 | 10
+  then monsters that step where another stands = 0
 
 rule The last monsters left are quicker
   given roaming imp
@@ -161,10 +170,10 @@ rule A cleaned stone shows every wraith within two tiles of it
 
 rule A wraith close to the wizard stands in sight for a moment, and then it pounces
   given wraith closing in = 2
-  wait 0.3
+  wait 0.5
   then wraith shows = yes
-  then monster went = 0
-  wait 0.6
+  then lives = 3
+  wait 0.3
   then lives = 2
 
 rule A gargoyle raises its wings for almost a second before a fireball
@@ -262,8 +271,8 @@ rule The whelp keeps the way down shut
 rule The whelp flits about six tiles a second
   given chamber = 2
   when slay the monsters
-  wait 2.2
-  then whelp steps ~ 10
+  wait 4.2
+  then whelp steps ~ 22
 
 rule Striking the whelp pays a thousand, and opens the way down
   given chamber = 2
@@ -322,8 +331,25 @@ rule The Warlock appears, aims and casts his fire in under two seconds
   then fireballs cast = 0 | 1
   then he lingers = no | yes
 
+rule He casts along the row or the column, whichever the wizard is further away on
+  given chamber = 6
+  given wizard at column = 1 | 13 | 7
+  given wizard at row =    1 |  1 | 9
+  wait 1.9
+  then fireball goes = left | right | down
+
+rule His fire keeps to the way he aimed: whoever stays there is hit, and there is time to step aside
+  given chamber = 6
+  given wizard at column = 7
+  given wizard at row = 3
+  wait 1.2
+  when wait a moment | right = 0.4
+  wait 1.5
+  then lives = 2 | 3
+
 rule The Warlock lingers for a second, and moves on to the next circle
   given chamber = 6
+  given wizard at row = 10
   wait 2.7 | 3.1
   then circle = 1 | 2
 

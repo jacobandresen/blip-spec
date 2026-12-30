@@ -7,14 +7,14 @@
 rule The end stays two seconds, and then a press starts from the beginning
   given place = 3
   when lose the game
-  wait 1.8 | 2.4
+  wait 1.9 | 2.1
   when press
   then place = 3 | 1
 
 rule Another game has every life and no points
   given place = 3
   when lose the game
-  wait 2.4
+  wait 2.1
   when press
   then lives = full
   then score = 0

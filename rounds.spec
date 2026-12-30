@@ -4,6 +4,7 @@
 # The street is forty-six houses long; speeds are houses a second. Across it, 0 is the left kerb and 1 the right.
 #
 # Without "given day" it is Monday, the bike is on its way near the right kerb, and nobody else is out.
+# it                    whoever the rule put out on the street with the bike
 # throw                 to the right, from where the bike is
 # throw at ...          the throw is timed so the paper comes down there: at the next house that takes the paper, or
 #                       for a sample box at the next that does not
@@ -31,8 +32,9 @@ rule The bike rolls at its own pace, faster when pedalled and slower when held b
 
 rule The bike keeps drifting when the handlebars are let go, until it is steered back
   when steer left = 0.5
-  wait 0.4
+  wait 0.6
   then drifts = left
+  then across ~ 0.625
   when steer right = 0.6
   then drifts = right
 
@@ -45,8 +47,8 @@ rule The bike stays between the kerbs
 # Close is easy to reach and hard to time; the paper flies on with the bike, so it is thrown before the door.
 
 rule Through the letterbox is best, the doorstep will do, and the garden is no delivery
-  when throw at letterbox | throw at doorstep | throw at garden
-  then score = 250 | 100 | 0
+  when throw past the middle of the door = 0.05 | 0.06 | 0.19 | 0.21
+  then score = 250 | 100 | 100 | 0
 
 rule Only from its own half of the street does a paper reach the letterbox
   given across = 0.55 | 0.52
@@ -124,6 +126,15 @@ rule Cars, buses, vans, people, dogs and stalls throw the rider
   when ride into car | ride into bus | ride into van | ride into crossing car | ride into dog | ride into skater | ride into walker | ride into stall | ride into passengers | ride into bridge railing | ride into statue
   then fallen = yes
 
+rule Only what touches the bike throws the rider
+  given aside =         0.09 |          0.11 |          0.1 |         0.12 |           0.06 |           0.09 |            0.17 |            0.19
+  when ride into car | ride into car | ride into van | ride into van | ride into walker | ride into walker | ride into stall | ride into stall
+  then fallen = yes | no | yes | no | yes | no | yes | no
+
+rule Whoever just rides on by the kerbs or behind the cars is thrown within seven houses
+  given across =                         0.1 | 0.35 | 0.65 | 0.9
+  then houses you pass just riding on ~ 4.35 | 5.75 |  6.8 | 6.2
+
 rule Another cyclist is only a bump, when the bike is not much faster
   given speed = 1 | 1.5
   when ride into cyclist
@@ -151,16 +162,14 @@ rule The newsstand's cart gives ten papers, and the bag holds forty
   when ride into cart
   then papers = 15 | 40
 
-rule A car shows its lights for over a second before it backs out
-  when car wakes
-  wait 1.1
-  then it moves = no
-  wait 0.2
-  then it moves = yes
+rule A car three houses ahead shows its lights for over a second before it backs out
+  given car ahead = 3.12       # a tenth of a second from there
+  wait 1.25 | 1.4
+  then it moves = no | yes
 
-rule A dog rattles its gate for a second before it comes
-  when dog wakes
-  wait 0.8 | 1
+rule A dog two and a half houses ahead rattles its gate for a second before it comes
+  given dog ahead = 2.55
+  wait 0.94 | 1.1
   then it moves = no | yes
 
 rule A dog chases the bike for two and a half seconds
@@ -185,6 +194,75 @@ rule A sprinkler hisses for a second before it sprays for two
   wait 2.4 | 2.6 | 4.2 | 4.5
   then it sprays = no | yes | yes | no
 
+rule A bus stands at its stop for three seconds, and then pulls out
+  given bus ahead = 3.75
+  wait 3 | 3.5
+  then it drives on = no | yes
+
+rule A car that has backed out drives on up its lane when the bike is clear of it
+  given car ahead = 2.9
+  wait 2.9 | 4.2
+  then it drives on = no | yes
+
+rule Nothing in the street goes through anything else: whoever comes up behind or across waits
+  given day = 1 | 2 | 3 | 4 | 5 | 6 | 7
+  then cars and buses that drive into each other = 0
+  then riders who ride through a car, a bus or a dog = 0
+
+rule Nor do they when they mind the bike more, or less
+  given chill | wicked | chill | wicked | wicked | wicked
+  given day =   1 |      1 |     4 |      4 |      5 |      7
+  then cars and buses that drive into each other = 0
+  then riders who ride through a car, a bus or a dog = 0
+
+rule Riders swing out round a van parked on their track
+  given rider behind a van
+  wait 0.4 | 1.6
+  then it swings out by ~ 0 | 0.133
+
+rule A tourist weaves a little, and after three and a half seconds swerves far out into the road and back
+  given across = 0.3
+  given tourist ahead = 1.5
+  wait 3.3
+  then it swings out by <= 0.05
+  wait 0.7
+  then it swings out by >= 0.15
+  wait 0.6
+  then it swings out by <= 0.05
+
+rule A cyclist in the bike's line rings a bell before they would meet
+  given across = 0.93 | 0.5
+  given cyclist ahead = 1.4
+  wait 0.4
+  then bell = no
+  wait 0.8
+  then bell = yes | no
+
+rule A CHILL cyclist who has rung makes way, on the kerb's side if there is room
+  given chill | sharp | chill | sharp
+  given across = 0.93 | 0.93 | 0.8 | 0.8
+  given cyclist ahead = 1.4
+  wait 1.2
+  then it swings out by ~ 0.0975 | 0 | 0.0278 | 0
+
+rule WICKED cyclists coming the other way do not look, and drift toward the bike's line until they are near
+  given sharp | wicked | wicked
+  given across = 0.5 | 0.5 | 0.06
+  given cyclist coming = 3.9
+  wait 0.6
+  then it swings out by ~ 0 | 0.05 | 0.0125
+
+rule A CHILL driver shows the lights and lets the bike go by before backing out
+  given chill | sharp | wicked
+  given car ahead = 2.9
+  wait 1.6
+  then it moves = no | yes | yes
+
+rule Among CHILL people whoever just rides on by the left kerb gets more than twice as far
+  given chill
+  given across = 0.1 | 0.35
+  then houses you pass just riding on ~ 11.7 | 13.2
+
 rule The cycle tracks are busiest on a dry working day
   given day = 1 | 4 | 6 | 7
   then seconds between riders coming toward you >= 1.08 | 1.96 | 1.8 | 1.35
@@ -204,6 +282,20 @@ rule The bike stops for a light that is not green, if it is held back
   given seconds into the lights = 0.5 | 6 | 7
   when brake = 3
   then speed = 0.745 | 0 | 0
+
+rule Down the middle the lights are red on the way, and most who ride on are thrown by the side street's cars
+  given across = 0.5
+  then houses you pass just riding on >= 13
+  then houses you pass just riding on <= 20
+
+rule Cyclists and cars wait at the lights as the bike does, and go when it may
+  given before the lights
+  given seconds into the lights = 7
+  given cyclist at the lights | car at the lights
+  when brake = 3
+  then houses it went = 0
+  when brake = 2
+  then houses it went >= 0.4
 
 rule Steered left at the corner, the bike is on the new street
   given before the corner
@@ -248,7 +340,7 @@ rule Back on the bike, two seconds are safe
 
 shares second chance
   where place is day
-  where lose the game is given lives = 1; when ride into car
+  where lose the game is given lives = 1; when ride into car; wait 1.6
   where full is 3
 
 # ---- the end of a day
@@ -362,7 +454,7 @@ scene Wednesday: the wind blows throws back
   given day = 3
   |     c          n        v       c            |
   |              y                       i       |
-  |              o           o       o           |
+  |            o             o       o           |
   |      y k              i   y  k               |
   |            p    c     g            s     c   |
 

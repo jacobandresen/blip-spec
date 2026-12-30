@@ -9,6 +9,7 @@
 # turn, thrust        for so many seconds
 # shoot ...           a still rock or a saucer is put ahead of the ship and shot
 # ... hits you        it flies into the ship, which has no grace left
+# aside               how far beside the ship's middle it comes
 # times               what the next hit is multiplied by
 # grace               seconds the ship cannot be hurt
 game Meteors
@@ -181,6 +182,12 @@ rule A saucer flies across in eight seconds and is gone
   wait 0.6
   then saucer = no
 
+rule Saucers come by themselves, the next after a wait that begins when the last is gone
+  given saucers come
+  wait 8.9 | 18.1 | 25.5 | 45
+  then saucers that came >= 0 | 1 | 1 | 2
+  then saucers that came <= 0 | 1 | 1 | 3
+
 rule A saucer fires its first shot after half its wait, and then once every full wait
   given wave = 1
   given grace = 9
@@ -194,10 +201,10 @@ rule The better its AI, the truer a large saucer aims; a small one always does
   then aim off <= 34.5 | 20.1 | 9.2 | 2.4
 
 rule CHILL saucers are as keen as two waves before, WICKED ones as three waves on
-  given chill | sharp | wicked
-  given wave = 3
-  then seconds between saucer shots ~ 1.4 | 1.16 | 0.8
-  then latest saucer <= 18 | 15.6 | 12
+  given chill | wicked
+  given wave = 6 | 2
+  then seconds between saucer shots ~ 1.04 | 0.92
+  then latest saucer ~ 14.4 | 13.2
 
 rule A saucer's shots are slower than yours, and gone in under a second
   when large saucer shoots
@@ -222,6 +229,11 @@ rule A rock, a saucer and a saucer's shot each cost a ship
   when rock hits you | saucer hits you | saucer shot hits you
   then ship = no
   then lives = 2
+
+rule Only what touches the ship costs one
+  given aside =   0.07 |          0.08 |           0.035 |           0.045 |                0.012 |                0.022
+  when   rock hits you | rock hits you | saucer hits you | saucer hits you | saucer shot hits you | saucer shot hits you
+  then ship = no | yes | no | yes | no | yes
 
 rule Whatever the ship flies into breaks too, and pays nothing
   when rock hits you | saucer hits you
@@ -279,9 +291,14 @@ rule What each wave brings
   then large rocks =                      3 |     4 |     5 |     6 |     7 |     8 |     9 |    10 |    14 |    14
   then slowest rock >=                0.023 | 0.031 | 0.036 | 0.036 | 0.036 | 0.036 | 0.036 | 0.036 | 0.036 | 0.036
   then fastest rock <=                0.053 | 0.069 | 0.081 | 0.081 | 0.081 | 0.081 | 0.081 | 0.081 | 0.081 | 0.081
-  then soonest saucer >=                  9 |   8.4 |   7.8 |   7.2 |   6.6 |     6 |   5.4 |   5.4 |   5.4 |   5.4
-  then latest saucer <=                  18 |  16.8 |  15.6 |  14.4 |  13.2 |    12 |  10.8 |  10.8 |  10.8 |  10.8
+  then soonest saucer ~                   9 |   8.4 |   7.8 |   7.2 |   6.6 |     6 |   5.4 |   5.4 |   5.4 |   5.4
+  then latest saucer ~                   18 |  16.8 |  15.6 |  14.4 |  13.2 |    12 |  10.8 |  10.8 |  10.8 |  10.8
   then seconds between saucer shots ~   1.4 |  1.28 |  1.16 |  1.04 |  0.92 |   0.8 |   0.7 |   0.7 |   0.7 |   0.7
+
+rule Whoever just stands in the middle is hit within half a minute, and twice as soon on the sixth wave
+  given sharp | sharp | sharp | wicked | wicked
+  given wave =                             1 |  3 |  6 |    1 |    6
+  then seconds you last standing still ~ 25.3 | 17 | 12 | 18.6 | 10.7
 
 rule Small saucers come from five thousand points on, and more of them each wave
   given score =                     4990 | 5000 | 5000 | 5000 | 5000 | 5000 | 5000

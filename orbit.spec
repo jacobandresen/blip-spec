@@ -70,6 +70,11 @@ rule The further in a foe is, the more it pays
   when shoot foe = 0.2 | 0.5 | 0.8
   then score = 150 | 100 | 50
 
+rule The further in a foe is, the further beside it a shot may go
+  given shots go hours aside = 0.3 | 0.15 | 0.3 | 0.15 | 0.3
+  when shoot foe =             0.2 |  0.5 | 0.5 |  0.7 | 0.7
+  then score =                 150 |  100 |   0 |   50 |   0
+
 rule A swirl is eight foes, an eighth of a second apart
   when swirl comes
   then foes = 8
@@ -104,6 +109,11 @@ rule A star caught pays two thousand for every three in the run, up to eight, an
   then cannon = 1
   then star = no
 
+rule The ship catches a star that touches it, and none beside it
+  given star hours aside = 0.28 | 0.37
+  when catch star
+  then star = no | yes
+
 rule A star comes down on the far side of the ring, and waits there for two and a half seconds
   given whole swirls in a row = 2
   when shoot whole swirl = 0.5
@@ -133,9 +143,9 @@ rule Four swirls make a wave, and the next comes when the last foe is gone
 
 rule A foe glows for about a second before it dives
   when foe glows
-  wait 0.6
+  wait 0.9
   then diving = no
-  wait 0.8
+  wait 0.2
   then diving = yes
 
 rule A dive passes the ring in three seconds, and the foe comes round again
@@ -163,11 +173,27 @@ rule A bolt flies straight out and takes over a second
   wait 0.2
   then lives = 2
 
-rule A bolt that comes an hour aside misses, but a WICKED one bends toward the ship
-  given chill | sharp | wicked
-  given bolt an hour aside = 0.34
+rule A bolt that comes an hour aside misses, but a WICKED one bends toward the ship from nearly three
+  given chill | sharp | wicked | wicked
+  given bolt hours aside = 1 | 1 | 2.5 | 3.4
   wait 1.4
-  then lives = 3 | 3 | 2
+  then lives = 3 | 3 | 2 | 3
+
+rule What only passes beside the ship does no harm
+  given bolt hours aside = 0.1 | 0.25
+  wait 1.4
+  then lives = 2 | 3
+
+rule Nor does a rock, or a diver that sweeps by
+  given diver hours aside = 3 | 3 | 0.15 | 0.45
+  given rock hours aside = 0.2 | 0.4 | -3 | -3
+  wait 3
+  then lives = 2 | 3 | 2 | 3
+
+rule Whoever stays in one place is hit, sooner at the later stops, and soonest by WICKED foes
+  given sharp | sharp | sharp | wicked | wicked
+  given wave =                             1 |   10 | 22 |    2 | 7
+  then seconds you last standing still ~ 17.9 | 13.6 | 10 | 6.85 | 6.9
 
 rule The last five dive twice as often, and fewer dive while swirls still come
   given wave = 1 | 24
@@ -204,6 +230,12 @@ rule The fuller the cannon, the wider it sweeps
   when fire cannon
   then hours swept ~ 0.78 | 1.08 | 1.375
 
+rule The cannon's wave takes a second and a half to the middle, twice as long as a shot
+  given cannon = 1
+  when fire cannon
+  wait 1.35 | 1.65
+  then cannon shots = 1 | 0
+
 rule The cannon takes every foe, bolt and rock before it
   given cannon = 1
   given bolt ahead = 0.4
@@ -231,6 +263,21 @@ rule A rock is on the ring two seconds after it starts
   then lives = 3
   wait 0.5
   then lives = 2
+
+rule A gate is on the ring over two seconds after it starts
+  given gate ahead = 0.1
+  wait 2.1 | 2.5
+  then lives = 3 | 2
+
+rule Where a stop has rocks or gates they keep coming
+  given stop = 2 | 3 | 8
+  given wave goes on by itself
+  given ship cannot be hurt
+  wait 20
+  then rocks that came >= 3 | 0 | 1
+  then rocks that came <= 6 | 0 | 4
+  then gates that came >= 0 | 3 | 1
+  then gates that came <= 0 | 5 | 4
 
 rule Two lanes are never close together
   given stop = 8

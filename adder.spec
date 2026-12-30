@@ -8,6 +8,7 @@
 # hit wall          your viper runs into the pit's wall; "hit rival body", "hit own body", and "go through gap", of a
 #                   gap in a rival's body, the same way. "rival hits ..." is the first rival that is still in.
 # meet head on      you and that rival run into each other
+# aside             how far to the side of your way the egg lies
 game Adder
 goal score
 toward egg from you
@@ -96,6 +97,18 @@ rule An egg pays a hundred times the round, and each more in the round a hundred
   when eat egg
   then score = 300 | 900
 
+rule An egg is eaten by a head that passes close by, not by one that passes wide
+  given aside = 0.022 | 0.035
+  when eat egg
+  then egg = no | yes
+
+rule Rivals come for the egg from the third round on, CHILL ones a round later, WICKED ones from the first
+  given chill | chill | sharp | sharp | wicked
+  given round = 3 | 4 | 2 | 3 | 1
+  when rival sees egg          # ahead, to its right
+  wait 0.6
+  then rival turned to the egg = no | yes | no | yes | yes
+
 # ---- going out
 # Making others run into you pays; running into them pays them.
 
@@ -180,20 +193,31 @@ rule A rival turns away from a wall
   wait 2
   then rival in = yes
 
-rule The better their AI, the farther ahead the rivals see
-  given chill | sharp | wicked
-  given round = 2
-  when rival faces wall
-  when rival turns
-  then rival from wall >= 0.02 | 0.03 | 0.08
-  then rival from wall <= 0.075 | 0.105 | 0.16
-
 rule The first rounds' rivals see less far ahead
   given round = 1 | 2 | 3
   when rival faces wall
   when rival turns
-  then rival from wall >= 0.02 | 0.03 | 0.08
-  then rival from wall <= 0.075 | 0.105 | 0.16
+  then rival from wall >= 0.03  | 0.051 | 0.075
+  then rival from wall <= 0.051 | 0.075 | 0.12
+
+rule The better the rivals see, the longer a round lasts for whoever steers no better than they do
+  given chill | sharp | sharp | sharp | wicked
+  given round = 2 | 1 | 2 | 3 | 1
+  then seconds a round lasts among rivals >= 3.2 | 2.9 | 4.9 |  6.8 |  7.3
+  then seconds a round lasts among rivals <= 7.5 | 7.4 | 8.6 | 11.6 | 13.2
+
+rule Whoever steers no better than the rivals wins no more and no fewer rounds than they do
+  given round = 1 | 3 | 5
+  then rounds won in a hundred among rivals >= 32 | 11 |  5
+  then rounds won in a hundred among rivals <= 68 | 40 | 32
+
+rule CHILL rivals see as those a round before, WICKED ones as those two rounds on
+  given chill | chill | wicked
+  given round = 2 | 3 | 1
+  when rival faces wall
+  when rival turns
+  then rival from wall >= 0.03  | 0.051 | 0.075
+  then rival from wall <= 0.051 | 0.075 | 0.12
 
 # ---- two people
 # A friend can step in at any time, and neither has to wait for long.

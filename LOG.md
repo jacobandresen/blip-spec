@@ -389,3 +389,84 @@ What was asked, what was done, what came of it. Newest last. What is settled mov
     Orbit was the lesson. On WICKED its foes first dived more often, one more at a time, with an extra bolt, aimed at where the ship would be: a bot of 150 ms reaction still got home in three runs of four. A quarter to a half
     more speed and fans of three or five bolts changed no more for the person. Bolts that bend toward the ship, a radian a second where the ship flies 3.2, did: the bot now ends at wave 12 of 24 (24 on SHARP), one of 250 ms at
     the fifth (20). At 1.6, with four more bolts, that slow one ended at the third.
+41. **What do the rules not notice?** Every number in Blip's game code was changed by a quarter, one at a time, and the rules and tests played. In eleven games 312 of 665 changes went unnoticed; with the rules
+    sharpened it is 271. Brawler went from 98 to 94 of 160 and Raider from 121 to 116 of 190. Coast takes 45 s a change and was not measured. By their names most of what is left is layout, drawing, sound and feel;
+    nobody has checked them one by one.
+
+    What was loose in the rules:
+    - Waits far from the moment they were about: a stagger of 1.4 s was only looked at after 1.9.
+    - One side only: "dizzy no more after 1.7 s" holds for any shorter time too.
+    - Seven overlaps in six games that the checker missed, as a case without a level is at SHARP. It sees them now.
+    - Words of the test harness that no spec used, and a C64 `stay` that always lasted a second and a half, whatever the rule said.
+
+    Two faults in the games came out of it. Blip's Warlock drew his aim shorter than his fire reaches. On the C64 the two rounds of a fighter exactly dead ahead of Raider's plane passed on either side of it.
+
+## 2026-12-30
+
+Eight hours on the rules and how real three games look. Every game got a rule that plays the whole of it, and most a rule of how near is a hit; where Blip and breadbin differed, one of them was brought to the other.
+
+42. **How long does whoever does nothing last?** A rule plays one step. What a game does by itself (its opponents choosing, its waves going on) is seen by nobody. So the whole game is played, over many seeds, with somebody
+    who does nothing or only one dumb thing. SHARP:
+
+    | game | who, and what is counted | at | Blip | C64 |
+    |---|---|---|---|---|
+    | raider | flies straight on, s | level 1, 4, 7 | 13 / 10 / 9.5 | 17.5 / 15 / 14.5 |
+    | meteors | stands still, s | wave 1, 3, 6 | 27 / 16 / 12 | 24 / 18 / 12 |
+    | defender | stands still, s | wave 1, 3, 5 | 13 / 7.5 / 5.3 | 13 / 7.8 / 6.0 |
+    | orbit | stays in one place, s | wave 1, 10, 22 | 18 / 14 / 10 | within a tenth |
+    | kubo | stands at the start, s | stage 11, 14 | 21 / 18 | 19 / 17.5 |
+    | brawler | stands there, s | fight 1, 2, 5, 13 | 18 / 17 / 13 / 7.4 | 16 / 14 / 9 / 4.5 |
+    | rounds | just rides on, houses | four places across | 4.1 / 5.6 / 6.6 / 6.2 | 4.5 / 5.8 / 6.9 / 6.2 |
+    | coast | only holds the gas, km | stage 1 | 0.99 | 0.96 |
+    | serpent | makes straight for the food, meals | level 1, 2, 4, 8 | 8.1 / 3.5 / 3.8 / 4 | 10.4 / 4.6 / 2.7 / 4.1 |
+    | adder | steers as the rivals do, s a round | round 1, 2, 3, 5 | 3.8 / 6.4 / 9.0 / 7.5 | 6.2 / 6.9 / 8.8 / 7.8 |
+    | bouncer | never misses, s a wall | level 1, later | 72 / 43 to 60 | 81 / 44 to 60 |
+    | rally | never misses, returns for a point | chill, sharp, wicked | 6 / 11 / 20 | 6 / 10 / 17 |
+
+    Warlock (12 to 16 s in the first chamber) and Bubbler (ten seconds before a toy may touch) have theirs too. No single step had shown any of what this turned up:
+    - Brawler: Zenith's laser ended the round a second in, and never came at a guard, which held for good. It waits four seconds now and answers the guard.
+    - Warlock: monsters set out toward the entrance, an imp on the wizard within two seconds. WICKED ones, always turning toward the wizard, circled for good in chambers 3 and 5; they turn so at every other wall.
+    - Rounds: a rider stood for good behind a parked van, and on the C64 crossing at red was safe, as one car a lane had passed before a rider could be there.
+    - Bubbler: C64 toys walked straight to the dragon, half of Blip's time. The clever toy stood on the ledge above for good.
+    - Raider's C64 attacks that found no room were lost, so the sky stayed emptier.
+43. **How near is a hit?** Asked with something put just inside and just outside. It was wrong in Bubbler and Defender, for the C64's flak in Raider, and most in the C64's Orbit, where a bolt hit from 17 pixels beside the ship. A
+    catch is the same question: the C64's Raider had to fly through a crate with its body, where a wing does in Blip. Orbit's star, Coast's bottles, Bouncer's prizes, Adder's egg and Meteors' rocks agreed already.
+44. **Which way do things set out?** Counted over many starts. Wrong in Warlock and in the C64's Bubbler, and seen by no rule of one step.
+45. **Do the harnesses ask the game?** Not always. Raider's "a round hits" took the health itself, Warlock's "touch imp" the life, Defender's said whether divers come. Those rules held whatever the game did. A harness puts the thing there; the game
+    says what comes of it.
+46. **Brawler as a fight.** Bodies take up room (two fifths of a height apart), blows stop at the body they meet and drive the two apart, a floored one flies back. The flying kick had won nearly every round; it is slow, stops at a body and can be guarded.
+    A child's mashing now wins 97, 99, 71, 49 and 21 rounds in a hundred of the first five fights on the C64 (84, 27, 63, 67 and 19 before): a slope where there was a zigzag.
+47. **What of the code do the rules play?** Blip's rules reach 80 to 99 % of the lines of most logic files; least in Brawler's `cpu.rs` (52) and `plan.rs` (45), Raider's `land.rs` (29), `rescue.rs` (64) and `medals.rs` (67), Bubbler's `toys.rs` (64), Kubo's
+    `heroes.rs` (66) and Rounds' `hazard.rs` (67). On the C64 it is 90 to 99 %.
+48. **The players spent their minute in Brawler choosing a fighter.** On the C64, so its figures until now were partly luck. They are put into the fight now.
+49. **Adder's sights, tried and put back.** The C64's rivals see farther than Blip's. With a shorter sight the C64 went from 0.73 to 0.61, and Blip with a longer one from 0.68 to 0.63. Two programs need not have the same numbers to be the same game.
+50. **All rules held, and the program did not link.** The rules are played by a build for this computer, which has room for everything. A game is finished when its real program is built and plays.
+51. **Does anything go through anything else?** Asked of whole days, trips and chambers, in every game where bodies share a road. It was the best question of the night: five of the answers were yes.
+
+    | game | what went through what | before, Blip / C64 | cause |
+    |---|---|---|---|
+    | raider | planes in line astern, in a circle | a fifth of the circle / never | each held its place beside the leader, not behind him on the arc |
+    | rounds | cars into buses, in a week | 0 / 5 | nobody on the C64 looked ahead |
+    | rounds | riders through cars and dogs, in a week | 0 / 5 | the same, and dogs that zigzagged at full pace looked past a rider |
+    | coast | cars through cars, in half an hour | 10 / 3 | a street racer at twice the others' pace braked at three lengths; the C64's queen of the road appeared inside a car |
+    | warlock | monsters on one tile, in twenty minutes of chamber 10 | 30 / 0 | all chose from the same picture of who stood where |
+
+    All are 0 now. Coast's own test for it had passed: it let the traffic run 40 seconds from the start, and the street racer comes near the last fork. Once everybody gives way, ask also **who stands for good**: a cyclist in a crossing and the car at its line
+    waited for each other.
+52. **A level of AI that changed nothing.** Rounds, same seed, at CHILL, SHARP and WICKED: for two seeds of four the same round, crash for crash. Only dogs knew the level, and dogs threw nobody. Coast's drivers only changed lanes more or less often, and its test driver made
+    8 of 16 routes at CHILL, 16 at SHARP, 8 at WICKED. Now it is about you. Rounds: CHILL cyclists make way when they ring and CHILL drivers let the bike by before they back out; WICKED cyclists who come toward you do not look and drift into your line. Coast: CHILL
+    drivers only change lanes out of your way, WICKED ones only into it. Bells, lights and indicators come as early as ever.
+
+    | | CHILL | SHARP | WICKED |
+    |---|---|---|---|
+    | rounds, houses by the left kerb, doing nothing (Blip / C64) | 11.8 / 11.7 | 4.2 / 4.6 | the same as SHARP |
+    | rounds, the good player's points | 6967 / 5983 | 5050 / 5550 | 4517 / 4883 |
+    | coast, km down the middle without the brake | 3.0 / 2.4 | 1.8 / 2.6 | 0.9 / 1.3 |
+    | coast, routes of 16 made by Blip's test driver | 16 | 16 | 7 |
+
+    First the WICKED drivers in Rounds drifted too. Then no side of the left half was safe, and the good player had 1,850 points: one thing at a time.
+53. **The other games' levels.** Doing nothing lasts shorter with each level in Meteors (wave 3: 20 / 16 / 15 s), Defender (8.4 / 7.5 / 4.2), Kubo (stage 11: 25 / 21 / 17) and Warlock (12 to 16 s at SHARP, 8 to 11 at WICKED), on the C64 as in Blip. In Raider it lasts as long
+    at each, but the late player sees them: 55,927 / 37,817 / 27,700 points. In Brawler points say nothing about it, as ever; its rules count rounds.
+54. **Stand where the warning points, and then beside it.** Raider's laser shows its line for 1.3 seconds before it burns, and in both versions the line drifted off with the giant: whoever stayed in it was safe, and on the C64 it burned eight times its own width beside where it had first shown.
+    Every rule about the laser held (how long it shows, how long it burns, how wide it is). Now the line stays where it showed: Blip's gunner keeps to the place, the C64's giant holds its course. The Warlock's fire, Kubo's comet and Defender's ray were right, and have
+    the rule now too. Coast's cars signal without saying to which side on the C64, but there are only two lanes to go to.

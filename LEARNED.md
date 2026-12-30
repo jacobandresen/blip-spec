@@ -1,7 +1,7 @@
 # What we have learned about the measures
 
 What was tried, what works and what does not, with the numbers. [FUN.md](FUN.md) says how each measure is taken. Add to this file when
-something is learnt, also when it failed; correct what turns out to be wrong. Last changed 2026-12-29.
+something is learnt, also when it failed; correct what turns out to be wrong. Last changed 2026-12-30.
 
 Until that day some of this was tried on four small invented games, called sketches. They are gone (LOG 21): what was learnt on them alone is marked
 *sketches*, and counts less.
@@ -102,8 +102,20 @@ below its table.
   up to half as much speed again had hardly shown (LOG 40). It is the hunter against the rocks once more, now in a real game.
 - **Measuring in the real games.** A number counts when the game itself was played.
 - **Trying whole stretches of one move.** The planner changes a stretch of its plan at a time, not single moves: better in five of six games (LOG 6).
+- **Changing the game's numbers to test the rules.** A rule that still holds with its number a quarter off does not guard that number. Asking just before and just after the moment does, where both versions
+  leave room for it (LOG 41).
+
+- **Letting the whole game play itself.** How long does whoever does nothing last, or only one dumb thing? One question that fits every game, and the numbers of both versions side by side show what no rule of a single step sees: opponents that
+  circle for good, waves that never come, a laser a second into the round (LOG 42).
+- **Asking what goes through what**, over a whole day, flight or trip (LOG 51), and **how near is a hit, and a catch**, with something just inside and just outside (LOG 43).
+- **Standing where a warning points, and then beside it.** A line that showed for the right time in the wrong place kept every rule about it (LOG 54).
+- **The same seed at each level of AI.** If the game comes out the same, the level is not in it (LOG 52).
 
 ## What does not work
+
+- **A harness that answers for the game.** "A round hits" that takes the health itself holds whatever the game does. It must put the thing there and let the game say (LOG 45).
+- **The rules as the only check.** They are played on a computer with room for everything: all held in a program that no longer fitted a C64 (LOG 50).
+- **Making everybody worse at once.** One kind of WICKED road user who does not look is a danger to learn; two leave no safe side (LOG 52).
 
 - **Looking further ahead with the same number of tries.** 16 or 24 moves were worse than 10 in most games: more plans, each looked at less.
 - **A player without all the moves.** Nobody got past Warlock's first chamber until the player could hold the button: 200 points, then 6,800 (LOG 11).
@@ -130,7 +142,7 @@ below its table.
 ## Open
 
 - Is mashing too good early in Brawler? On the first rung it wins as much as the bot. That is a matter for the game, not the measure.
-- Are the three levels of AI far enough apart in Warlock, Raider, Rounds, Coast and Brawler? Two minutes of the slow player show nothing (LOG 40).
+- The good player scores much the same at every level in Coast and Raider, where a late one sees the difference (LOG 52, 53). Is that right for WICKED?
 - Serpent's person scores next to nothing (70 to 87, where a good player has over 500): 12 plans are too few to find a meal.
 - Blip's fun report and this one define skill, close and difficulty a little differently. There should be one definition.
 - A minute or two of play says nothing about the hundredth game.

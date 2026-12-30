@@ -47,6 +47,8 @@ test('two rules that check the same after the same steps overlap; other steps, o
   assert.equal(two('score = 10', 'score = 10'), 1);
   assert.equal(two('score = 10', 'length = 5'), 0);
   assert.equal(overlaps(parse('rule A\n  when eat\n  then score = 10\nrule B\n  when eat = 2\n  then score = 30')).length, 0);
+  const levels = (which) => overlaps(parse(`rule A\n  when eat\n  then score = 10\nrule B\n  given ${which}\n  when eat\n  then score = 10`)).length;
+  assert.deepEqual([levels('chill | sharp'), levels('chill | wicked')], [1, 0], 'a case that names no level is at sharp');
 });
 
 test('a shared rule is played in the words of the game that shares it', () => {

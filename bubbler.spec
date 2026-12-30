@@ -153,10 +153,8 @@ rule A letter sinks through the other half of the room, waits on the floor, and 
   given tile = 20
   given seconds gone = 20
   when pop caught = 2
-  wait 10
-  then letters afloat = 1
-  wait 8
-  then letters afloat = 0
+  wait 16 | 17.2
+  then letters afloat = 1 | 0
 
 rule A letter pays two thousand, and the whole word ten thousand more and a heart
   given letters = 0 | 2 | 3
@@ -176,6 +174,11 @@ rule Sweets pay, and bring back the hat
   when eat sweet = 1 | 2 | 3 | 4
   then score = 500 | 1000 | 2000 | 4000
   then hat = yes
+
+rule A dragon eats the sweet it touches, and none a tile away
+  given sweet ahead = 0.65 | 1.1
+  wait 0.6
+  then sweets = 0 | 1
 
 rule A sweet left lying is gone after nine seconds
   given sweet ahead = 5
@@ -217,6 +220,13 @@ rule The clever one jumps over a bubble that comes at it
   wait 0.4
   then caught = 0
 
+rule The clever one finds its way down to a dragon right below it
+  given round = 2
+  given clever on the ledge above
+  given dragon cannot be hurt
+  wait 12
+  then clever is level with the dragon = yes
+
 rule From the fourth round a walker level with the dragon rolls a rock, after winding up
   given round = 3 | 4
   given walker ahead = 8
@@ -226,12 +236,32 @@ rule From the fourth round a walker level with the dragon rolls a rock, after wi
   wait 0.2
   then shots = 0 | 1
 
+rule It rolls one only at a dragon within twelve tiles
+  given round = 4
+  given walker ahead = 9 | 14
+  when it wants to throw
+  wait 0.7
+  then shots = 1 | 0
+
+rule Toys set out toward the middle of the room: one who just stands in the corner has ten seconds, and less with WICKED ones
+  given chill | sharp | sharp | sharp | sharp | wicked
+  given round =                                    1 |  1 |  2 |  5 |  7 |  5
+  then seconds until you are touched standing still >= 15 | 13 | 11 | 10 | 10 |  8
+  then seconds until you are touched standing still <= 22 | 19 | 17 | 17 | 15 | 14
+
 rule From the fifth round an angry ghost sends a spark after the dragon
   given round = 4 | 5 | 5
   given ghost ahead | ghost ahead | calm ghost ahead = 8
   when it wants to throw
   wait 0.1
   then shots = 0 | 1 | 0
+
+rule A rock and a spark from eight tiles away give a second and a half to get clear
+  given round = 5
+  given walker ahead | walker ahead | ghost ahead | ghost ahead = 8
+  when it wants to throw
+  wait 1.45 | 2 | 1.6 | 2
+  then hat = yes | no | yes | no
 
 rule A bubble stops a shot
   given rock coming = 3
@@ -251,6 +281,14 @@ rule A cheeky one teases the dragon for a second, runs off a few tiles, and teas
   then runs off = yes
   wait 1.2
   then teases = yes
+
+rule Two that meet stop to play more often than not, for about two seconds
+  given two about to meet
+  then meetings that end in play, in a hundred >= 50
+  then meetings that end in play, in a hundred <= 80
+  when they play
+  wait 1.4 | 2.7
+  then playing = 2 | 0
 
 rule A sleeper wakes with a start when the dragon comes near
   given sleeper ahead = 16
@@ -286,6 +324,14 @@ rule A monster, a rock, a spark, the skull and the pins all knock the hat off
   when touch walker | touch rock | touch spark | touch skull | touch pins
   then hat = no
   then hearts = 5
+
+rule A monster beside the dragon does not touch it: they must be within half a tile
+  when walker this far off = 0.3 | 0.7
+  then hat = no | yes
+
+rule Nor does a rock that passes close by
+  when rock this far off = 0.3 | 0.7
+  then hat = no | yes
 
 rule Without the hat the touch costs a heart, after a fall
   given hat = no
@@ -368,7 +414,7 @@ rule The next round comes five seconds later, and the last one ends the game wel
 
 shares second chance
   where place is round
-  where lose the game is given hearts = 1; given hat = no; when touch walker
+  where lose the game is given hearts = 1; given hat = no; when touch walker; wait 1.4
   where full is 5
   where lives is hearts
 
