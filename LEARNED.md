@@ -1,7 +1,7 @@
 # What we have learned about the measures
 
 What was tried, what works and what does not, with the numbers. [FUN.md](FUN.md) says how each measure is taken. Add to this file when
-something is learnt, also when it failed; correct what turns out to be wrong. Last changed 2026-12-30.
+something is learnt, also when it failed; correct what turns out to be wrong. Last changed 2026-12-31.
 
 Until that day some of this was tried on four small invented games, called sketches. They are gone (LOG 21): what was learnt on them alone is marked
 *sketches*, and counts less.
@@ -110,6 +110,8 @@ below its table.
 - **Asking what goes through what**, over a whole day, flight or trip (LOG 51), and **how near is a hit, and a catch**, with something just inside and just outside (LOG 43).
 - **Standing where a warning points, and then beside it.** A line that showed for the right time in the wrong place kept every rule about it (LOG 54).
 - **The same seed at each level of AI.** If the game comes out the same, the level is not in it (LOG 52).
+- **Counting each move for each player.** Warlock's lance was in the rules, in a test and in the good player's hands, and the late player hardly cast one, nine in 32 minutes: it had 0.45 s for it. With 0.8 s
+  it cast over 40 (LOG 62). A move that only the quick can make is a move most people do not have.
 
 ## What does not work
 
@@ -122,6 +124,7 @@ below its table.
 - **An opponent that learns which plan to follow.** Brawler's follow theirs too seldom for it to matter; mashing worked as before (LOG 13).
 - **Opponents that simply play better.** They cost the good player as much as the masher; set back to the same difficulty, mashing
   won more than before (LOG 28). What helps skill is an answer to one cheap trick, tried against that trick.
+- **Trusting one level of AI.** Twelve seeds at SHARP said Warlock's late player scored two and a half times as much after a change; ten at CHILL and ten at WICKED said nothing of the kind (LOG 62).
 - **Trusting three seeds for one game.** Small changes to the player move a single game's score by a third; the fourteen together are steady. The table says how
   sure each fun is (±), and two that differ by less than both of theirs do not differ (LOG 32).
 - **Paying the player for going to new places.** It doubled one game's score and cost others a third: +3 % over fourteen.
