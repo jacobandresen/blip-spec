@@ -95,15 +95,15 @@ It flies straight down the corridor and stops at the first thing it meets.
 
 - then monsters = 0
 
-### A bolt cast just after a reveal is a lance, which goes through every monster in line
+### A bolt cast just after a reveal is a lance: it goes through every monster in line, and each pays double the last
 
 - given imps in line = 3
 - when reveal
 
-| wait | when | wait | then monsters |
-|-----:|------|-----:|--------------:|
-|  0.3 | bolt |  0.8 |             0 |
-|  0.5 | bolt |  0.8 |             2 |
+| wait | when | wait | then monsters | then score |
+|-----:|------|-----:|--------------:|-----------:|
+|  0.6 | bolt |  0.8 |             0 |        700 |
+|  1.0 | bolt |  0.8 |             2 |        100 |
 
 ## The reveal
 
@@ -129,12 +129,12 @@ One spell that does three things, so casting it is always a choice.
 - wait 0.6
 - then wraith shows = no
 
-### A reveal cleans a cursed stone beside the wizard
+### Beside a cursed stone the game shows what to press, and the reveal cleans it
 
-| given tiles from the stone | when   | then stones left | then score |
-|---------------------------:|--------|-----------------:|-----------:|
-|                          1 | reveal |                0 |        150 |
-|                          2 | reveal |                1 |          0 |
+| given tiles from the stone | then what to press shows | when   | then stones left | then score |
+|---------------------------:|--------------------------|--------|-----------------:|-----------:|
+|                          1 | yes                      | reveal |                0 |        150 |
+|                          2 | no                       | reveal |                1 |          0 |
 
 ### A reveal calls the hounds to where it was cast, and there they stay
 
@@ -196,7 +196,7 @@ Each one asks for something else: aim, light, patience, or an eye on the corrido
 | sharp  |            10 |                              7 to 10 |
 | wicked |             1 |                            8.3 to 11 |
 | wicked |             2 |                             7 to 9.5 |
-| wicked |             3 |                             22 to 40 |
+| wicked |             3 |                             14 to 40 |
 | wicked |             5 |                             17 to 33 |
 | wicked |             8 |                             5.8 to 8 |
 
@@ -336,15 +336,37 @@ Some monsters had something in their pockets.
 
 ## The way down
 
-Clean the stones, slay the monsters, and go.
+Clean the stones, slay the monsters, and go. No manual is needed: what is done flies there as a light, and the number on the bars
+goes down.
 
-### The way down opens when every stone is clean and every monster slain
+### The way down says how much is left to do, and opens when every stone is clean and every monster slain
 
-| when              | then way down is open |
-|-------------------|-----------------------|
-| clean the stones  | no                    |
-| slay the monsters | no                    |
-| do both           | yes                   |
+| when              | then the way down says | then way down is open |
+|-------------------|-----------------------:|-----------------------|
+| clean the stones  |                      2 | no                    |
+| slay the monsters |                      1 | no                    |
+| do both           |                      0 | yes                   |
+
+### A wisp shows what to do next: the stones, then the monsters, then the way down
+
+- given its monsters are home
+
+| when              | wait | then wisp at a stone | then wisp at a monster | then wisp at the way down |
+|-------------------|-----:|----------------------|------------------------|---------------------------|
+| wait a moment     |    2 | yes                  | no                     | no                        |
+| clean the stones  |    2 | no                   | yes                    | no                        |
+| do both           |    2 | no                   | no                     | yes                       |
+
+### It comes at once in the first chamber, later when nothing has got done for ten seconds, and goes when something has
+
+| given chamber | wait | then wisp |
+|--------------:|-----:|-----------|
+|             1 |    2 | yes       |
+|             2 |    9 | no        |
+|             2 |   11 | yes       |
+
+- when clean the stones
+- then wisp = no
 
 ### Leaving pays a thousand, if no life was lost in the chamber
 

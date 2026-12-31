@@ -252,7 +252,16 @@ Being hit is worse at the wrong moment.
 | when      | then damage |
 |-----------|------------:|
 | low punch |           6 |
-| high kick |          21 |
+| sweep     |          16 |
+
+### Two blows thrown at the same moment meet in the air and hurt nobody, and both gather spirit
+
+- given other strikes the same way at the same moment
+
+| given spirit | when       | then damage | then health | then spirit |
+|-------------:|------------|------------:|------------:|------------:|
+|            0 | high punch |           0 |         100 |          12 |
+|           50 | high kick  |           0 |         100 |          62 |
 
 ### With a quarter of the health left you hit a fifth harder
 
