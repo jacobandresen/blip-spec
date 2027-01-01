@@ -19,7 +19,7 @@ A rule begins in the air on the first level, and nothing comes by itself unless 
 |----------------|--------------------------------------------------------------------------------------------------------------|
 | kills in a row | planes and targets shot down since the last hit                                                              |
 | wingman        | a second player's plane                                                                                      |
-| aside          | how far from the middle of the plane the next thing to hit it, or to be caught, is; of a beam, how far ahead |
+| aside          | how far from the middle of the plane the next thing to hit it, or to be caught, is                           |
 
 ## At the start
 
@@ -43,13 +43,10 @@ Every level starts on the deck of the carrier: a breath, and then straight into 
 | take off              | ~ 11               |
 | take off holding fire | ~ 4.4              |
 
-### The first planes are already there, and hold their fire until it is over
+### A first formation of five is already there, and holds its fire until it is over
 
-| given level | when     | then planes |
-|------------:|----------|------------:|
-|           1 | take off |           5 |
-|           2 | take off |           7 |
-
+- when take off
+- then planes = 5
 - then enemy rounds = 0
 
 ### A new level repairs and rearms the plane, but takes back one step of its guns
@@ -93,22 +90,6 @@ Sideways is quick. Forward and back are the throttle: the plane gains on the sea
 - then stalls = yes
 - wait 1.6
 - then lives = 2
-
-### Now and then the engine coughs: it slows the plane, but never stalls it
-
-- given engine about to cough
-- when back = 1
-- then airspeed ~ 0.5
-- then stalls = no
-- wait 5
-- then airspeed = 1
-
-### The first cough comes after twenty-five seconds, the next ones after twenty-two to forty-five
-
-- then first cough after = 25
-- when many coughs come
-- then shortest wait ~ 22
-- then longest wait ~ 45
 
 ### A break throws the plane sideways
 
@@ -197,12 +178,11 @@ Better guns fire more at once and faster, and empty the belt faster too.
 
 Planes pay little one by one. Whole formations, chains and a long time without a hit pay much more.
 
-### A fighter, a raider and an ace pay twenty, thirty and fifty, times the level
+### A fighter pays twenty and an ace fifty, times the level
 
 | given level | when               | then score |
 |------------:|--------------------|-----------:|
 |           1 | shoot down fighter |         20 |
-|           1 | shoot down raider  |         30 |
 |           1 | shoot down ace     |         50 |
 |           3 | shoot down fighter |         60 |
 
@@ -266,11 +246,6 @@ Planes pay little one by one. Whole formations, chains and a long time without a
 |                          0.5 | a burning plane meets a fighter |           0 |
 |                          0.7 | a burning plane meets a fighter |           1 |
 
-### Now and then a round glances off a plane
-
-- when many rounds hit
-- then glances in a hundred ~ 8
-
 ### An ace always leaves a gun, other planes seldom a repair
 
 | when               | then guns left in a hundred | then repairs left in a hundred |
@@ -281,6 +256,10 @@ Planes pay little one by one. Whole formations, chains and a long time without a
 ## The enemy
 
 They fly in formation and shoot only where they point, so there is always somewhere to be.
+
+A formation flies one of four paths, and shows which as it appears. A V dives straight down at where the player is, or
+crosses from a top corner on a slant. Planes in line come down and turn back up the sky, or go once round a circle and on
+down. An ace comes alone: at the player, one turn back, and away.
 
 ### A plane fires when the player is in front of it, in longer bursts on later levels
 
@@ -309,15 +288,16 @@ They fly in formation and shoot only where they point, so there is always somewh
 |           4 | many attacks come | ~ 1.26             | ~ 2.18            |
 |           7 | many attacks come | ~ 1.02             | ~ 1.76            |
 
-### The second and third level bring bigger and craftier attacks
+### The second and third level bring bigger formations
 
-| given level | when              | then largest formation | then aces from behind come | then pincers come | then pairs from behind come |
-|------------:|-------------------|-----------------------:|----------------------------|-------------------|-----------------------------|
-|           1 | many attacks come |                      3 | no                         | no                | no                          |
-|           2 | many attacks come |                      4 | yes                        | no                | no                          |
-|           3 | many attacks come |                      5 | yes                        | yes               | yes                         |
+| given level | when              | then largest formation |
+|------------:|-------------------|-----------------------:|
+|           1 | many attacks come |                      3 |
+|           2 | many attacks come |                      4 |
+|           3 | many attacks come |                      5 |
+|           7 | many attacks come |                      5 |
 
-### Planes of one flight turn, weave and circle together, and none flies through another
+### A formation keeps its shape, and no plane of it flies through another
 
 A wing is 0.065 long.
 
@@ -370,26 +350,15 @@ A wing is 0.065 long.
 - wait 0.45
 - then it slid ~ 0.14
 
-### An ace from behind is called a second and a half before it comes, and pays four hundred more
-
-- when ace from behind is called
-- wait 1.3
-- then planes = 0
-- wait 0.2
-- then planes = 1
-- when shoot it down
-- then score = 450
-
 ## Getting hit
 
-### A round, a flak burst, a plane and a beam each cost one health
+### A round, a flak burst and a plane each cost one health
 
 | when         |
 |--------------|
 | a round hits |
 | a burst hits |
 | a plane hits |
-| a beam hits  |
 
 - then health = 4
 - then lives = 3
@@ -409,8 +378,6 @@ A wing is 0.065 long.
 |        0.06 | a burst hits |           5 |
 |       0.045 | a plane hits |           4 |
 |       0.085 | a plane hits |           5 |
-|        0.02 | a beam hits  |           4 |
-|        0.06 | a beam hits  |           5 |
 
 ### A laser burns a narrow lane, and there is room beside it
 
@@ -495,7 +462,7 @@ As in [other arcade games](../../shared/second-chance.md), in this game's words:
 
 ## The sea
 
-Boats are a gift. Islands shoot, and the beam leaves no way round.
+Boats are a gift. Islands shoot.
 
 ### A boat pays forty times the level
 
@@ -553,39 +520,6 @@ Boats are a gift. Islands shoot, and the beam leaves no way round.
 | many boats come   | ~ 4                | ~ 8               |
 | many islands come | ~ 24               | ~ 42              |
 | many rafts come   | ~ 40               | ~ 60              |
-
-### From the third level a beam right across the sky comes down, about every two minutes
-
-| given level | given       | wait | then beam |
-|------------:|-------------|-----:|-----------|
-|           1 | beam is due |  0.1 | no        |
-|           2 | beam is due |  0.1 | no        |
-|           3 | beam is due |  0.1 | yes       |
-
-- when many beams come
-- then shortest wait ~ 75
-- then longest wait ~ 140
-
-### The beam does nothing for a second and a half, and then it creeps down
-
-- given level = 3
-- when beam comes
-- wait 1.5
-- then beam came down = 0
-- wait 0.3
-- then beam came down > 0
-- wait 4.7
-- then beam came down ~ 0.164
-
-### Only the beam's motor can be shot: three to ten hits, and three hundred points times the level
-
-- given level = 3
-- when many beams come
-- then fewest hits = 3
-- then most hits = 10
-- when shoot motor down
-- then beam = no
-- then score = 900
 
 ## The ace and the giant
 
@@ -847,4 +781,4 @@ Each ends with a bigger aeroplane. The maps show where its guns sit, tail at the
 |           4 |                       175 | giant comes |                       260 | no                         |
 |           5 |                       200 | giant comes |                       340 | yes                        |
 |           6 |                       225 | giant comes |                       430 | yes                        |
-|           7 |                       350 | giant comes |                       560 | yes                        |
+|           7 |                       275 | giant comes |                       560 | yes                        |

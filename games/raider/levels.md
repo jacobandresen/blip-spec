@@ -9,7 +9,7 @@ Each ends with a bigger aeroplane. The maps show where its guns sit, tail at the
 | `o`  | gun   |
 | `X`  | laser |
 
-### Level 1: Donryu
+### Level 1: Two engines
 
 Three guns along its back, and only one way of aiming them.
 
@@ -29,7 +29,7 @@ Three guns along its back, and only one way of aiming them.
 
 ```
 
-### Level 2: Hiryu
+### Level 2: Guns on the wings
 
 The first guns out on the wings.
 
@@ -49,7 +49,7 @@ The first guns out on the wings.
 
 ```
 
-### Level 3: Betty
+### Level 3: Two side by side
 
 Two gunners side by side, and some now aim straight at the plane.
 
@@ -69,7 +69,7 @@ Two gunners side by side, and some now aim straight at the plane.
 
 ```
 
-### Level 4: Renzan
+### Level 4: Four engines
 
 Four engines, and guns that sweep the sky.
 
@@ -89,7 +89,7 @@ Four engines, and guns that sweep the sky.
 
 ```
 
-### Level 5: Emily
+### Level 5: Escorts
 
 It brings fighters with it.
 
@@ -109,7 +109,7 @@ It brings fighters with it.
 
 ```
 
-### Level 6: Shinzan
+### Level 6: The laser
 
 A laser in the middle, and a curtain of rounds.
 
@@ -129,7 +129,7 @@ A laser in the middle, and a curtain of rounds.
 
 ```
 
-### Level 7: Fugaku
+### Level 7: Six engines
 
 Over land at last. Twice the first one, two lasers, and it loses its temper.
 
