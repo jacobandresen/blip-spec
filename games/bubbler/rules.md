@@ -22,6 +22,7 @@ its rule asks for.
 | caught        | in a bubble                                                                           |
 | angry         | faster, and harder to be near                                                         |
 | hat           | the strawberry hat: it takes the first touch                                          |
+| multiple      | what the latest pop with a catch was multiplied by; 1 when there is no run            |
 | friends about | four monsters on the floors round a dragon that nothing hurts, but what the rule says |
 
 ## At the start
@@ -190,6 +191,32 @@ One monster is worth a thousand. Waiting for a second, and a third, is worth far
 |              5 |         50 |
 
 - then bubbles = 0
+
+### Every pop with a catch pays one time more than the one before it, up to five times
+
+| when pop one by one | then multiple | then score |
+|--------------------:|--------------:|-----------:|
+|                   1 |             1 |       1000 |
+|                   2 |             2 |       3000 |
+|                   3 |             3 |       6000 |
+|                   5 |             5 |      15000 |
+|                   6 |             5 |      20000 |
+
+### The run of quick pops is over after eight seconds without one
+
+- given dragon cannot be hurt
+- when pop one by one = 3
+
+| wait | then multiple |
+|-----:|--------------:|
+|  7.8 |             3 |
+|  8.2 |             1 |
+
+### A touch ends the run of quick pops
+
+- when pop one by one = 3
+- when touch walker
+- then multiple = 1
 
 ### Each popped monster drops a sweet, better for each one in the pop
 
