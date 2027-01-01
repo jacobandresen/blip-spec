@@ -781,4 +781,4 @@ Each ends with a bigger aeroplane. The maps show where its guns sit, tail at the
 |           4 |                       175 | giant comes |                       260 | no                         |
 |           5 |                       200 | giant comes |                       340 | yes                        |
 |           6 |                       225 | giant comes |                       430 | yes                        |
-|           7 |                       350 | giant comes |                       560 | yes                        |
+|           7 |                       275 | giant comes |                       560 | yes                        |
