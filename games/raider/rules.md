@@ -1,7 +1,7 @@
 # Raider
 
-Take off from a carrier, shoot down formations of planes until their ace comes out alone, beat the ace and then
-the giant bomber behind it, seven levels long.
+Take off from a carrier, fight their aces one by one and then formation after formation, until the best of them comes
+out alone; beat that one and then the giant bomber behind it, seven levels long.
 
 Its giants are in [levels.md](levels.md).
 
@@ -34,7 +34,7 @@ A rule begins in the air on the first level, and nothing comes by itself unless 
 
 ## Take-off
 
-Every level starts on the deck of the carrier: a breath, and then straight into the fight.
+Every level starts on the deck of the carrier, and the sky is open for a while before the fight.
 
 ### Take-off lasts eleven seconds, or less than five with fire held
 
@@ -43,11 +43,13 @@ Every level starts on the deck of the carrier: a breath, and then straight into 
 | take off              | ~ 11               |
 | take off holding fire | ~ 4.4              |
 
-### A first formation of five is already there, and holds its fire until it is over
+### Nobody is there yet: the first plane comes six seconds after take-off
 
-- when take off
-- then planes = 5
-- then enemy rounds = 0
+- given the enemy is on its way
+- wait 5.9
+- then planes = 0
+- wait 0.3
+- then planes >= 1
 
 ### A new level repairs and rearms the plane, but takes back one step of its guns
 
@@ -246,20 +248,85 @@ Planes pay little one by one. Whole formations, chains and a long time without a
 |                          0.5 | a burning plane meets a fighter |           0 |
 |                          0.7 | a burning plane meets a fighter |           1 |
 
-### An ace always leaves a gun, other planes seldom a repair
+### An ace leaves a gun one time in three, and any plane that does not, a repair one time in seven
 
 | when               | then guns left in a hundred | then repairs left in a hundred |
 |--------------------|----------------------------:|--------------------------------|
-| many aces fall     |                         100 | ~ 0                            |
-| many fighters fall |                           0 | ~ 6                            |
+| many aces fall     | ~ 33                        | ~ 10                           |
+| many fighters fall |                           0 | ~ 15                           |
 
 ## The enemy
 
-They fly in formation and shoot only where they point, so there is always somewhere to be.
+They shoot only where they point, so there is always somewhere to be.
 
-A formation flies one of four paths, and shows which as it appears. A V dives straight down at where the player is, or
-crosses from a top corner on a slant. Planes in line come down and turn back up the sky, or go once round a circle and on
-down. An ace comes alone: at the player, one turn back, and away.
+An ace comes alone and stays to fight: at the player, a hard turn back, a climb, and in again. As it climbs away it can be
+caught by the tail. A formation flies one of
+four paths, and shows which as it appears. A V dives straight down at where the player is, or crosses from a top corner on
+a slant. Planes in line come down and turn back up the sky, or go once round a circle and on down.
+
+### A level begins with aces and ends in formations
+
+| given share of the planes down | when              | then formations in ten |
+|-------------------------------:|-------------------|------------------------|
+|                              0 | many attacks come | ~ 1                    |
+|                            0.5 | many attacks come | ~ 5.5                  |
+|                              1 | many attacks come | 10                     |
+
+### An ace fights for fourteen seconds before it flies off
+
+- given plane cannot be hurt
+- when ace comes
+- wait 13.9
+- then planes = 1
+- wait 14
+- then planes = 0
+
+### An ace takes more hits against better guns
+
+| given guns | when      | when               | then hits it took |
+|-----------:|-----------|--------------------|------------------:|
+|          1 | ace comes | shoot the ace down |                 8 |
+|          3 | ace comes | shoot the ace down |                16 |
+|          5 | ace comes | shoot the ace down |                24 |
+
+### From close behind an ace falls to a quarter of the rounds, and pays ten times as much
+
+| given                | when               | then hits it took | then score |
+|----------------------|--------------------|------------------:|-----------:|
+| ace leaving = 0.3    | shoot the ace down |                 2 |        500 |
+| ace leaving = 0.5    | shoot the ace down |                 8 |         50 |
+| ace coming = 0.3     | shoot the ace down |                 8 |         50 |
+
+### An ace from close behind counts for five kills in a row
+
+- given ace leaving = 0.3
+- when shoot the ace down
+- then kills in a row = 5
+
+### An ace comes in on the side of the sky the plane is not on
+
+| when        | when      | then ace on the right |
+|-------------|-----------|-----------------------|
+| left = 0.4  | ace comes | yes                   |
+| right = 0.4 | ace comes | no                    |
+
+### Nobody waits for the next attack: it comes a second after the sky is empty
+
+- given the enemy is on its way
+- wait 6.2
+- when shoot them all down
+- wait 1
+- then planes = 0
+- wait 0.4
+- then planes >= 1
+
+### More aces fight at once on later levels
+
+| given level | then aces at once |
+|------------:|------------------:|
+|           1 |                 1 |
+|           3 |                 2 |
+|           6 |                 3 |
 
 ### A plane fires when the player is in front of it, in longer bursts on later levels
 
@@ -270,23 +337,23 @@ down. An ace comes alone: at the player, one turn back, and away.
 |           3 | fighter coming = 0.5  | it is ready to fire |  0.6 |                 8 |
 |           7 | fighter coming = 0.5  | it is ready to fire |  0.6 |                12 |
 
-### A plane's round takes a second to come half the sky's width
+### A plane's round takes nearly a second to come half the sky's width
 
 - given fighter coming = 0.5
 - when it is ready to fire
 
 | wait | then health |
 |-----:|------------:|
-|  0.9 |           5 |
-| 1.15 |           4 |
+|  0.7 |           5 |
+|  1.1 |           4 |
 
-### New formations come sooner on later levels
+### New attacks come sooner on later levels
 
 | given level | when              | then shortest wait | then longest wait |
 |------------:|-------------------|--------------------|-------------------|
-|           1 | many attacks come | ~ 1.5              | ~ 2.6             |
-|           4 | many attacks come | ~ 1.26             | ~ 2.18            |
-|           7 | many attacks come | ~ 1.02             | ~ 1.76            |
+|           1 | many attacks come | ~ 2.6              | ~ 4               |
+|           4 | many attacks come | ~ 2.15             | ~ 3.34            |
+|           7 | many attacks come | ~ 1.7              | ~ 2.68            |
 
 ### The second and third level bring bigger formations
 
@@ -308,16 +375,17 @@ A wing is 0.065 long.
 |           3 |
 |           7 |
 
+- given share of the planes down = 1
 - when many attacks fly past
 - then planes of a flight come within >= 0.09
 
-### Whoever just flies straight on is shot down within twenty seconds, and sooner on later levels
+### Whoever just flies straight on is shot down within half a minute, and sooner on later levels
 
 | given level | then seconds you last standing still |
 |------------:|-------------------------------------:|
-|           1 |                             12 to 20 |
-|           4 |                            9.5 to 16 |
-|           7 |                              9 to 16 |
+|           1 |                             20 to 32 |
+|           4 |                             14 to 24 |
+|           7 |                             11 to 21 |
 
 ### The better their AI, the sooner a plane's guns are ready again
 
@@ -334,6 +402,12 @@ A wing is 0.065 long.
 | chill  | many bursts at an ace | ~ 3                |
 | sharp  | many bursts at an ace | ~ 5.5              |
 | wicked | many bursts at an ace | ~ 8                |
+
+### An ace never sees fire from behind
+
+- given wicked
+- when many bursts at its tail
+- then dodges in ten = 0
 
 ### An ace that has rolled needs a second and a half before the next
 
@@ -462,7 +536,7 @@ As in [other arcade games](../../shared/second-chance.md), in this game's words:
 
 ## The sea
 
-Boats are a gift. Islands shoot.
+Boats are a gift. Islands have flak cannons.
 
 ### A boat pays forty times the level
 
@@ -475,9 +549,9 @@ Boats are a gift. Islands shoot.
 
 | when                | then flak guns | then hits it took | then score |
 |---------------------|---------------:|------------------:|-----------:|
-| shoot small island  |              1 |                26 |        150 |
-| shoot middle island |              2 |                46 |        260 |
-| shoot large island  |              3 |                74 |        420 |
+| shoot small island  |              1 |                16 |        150 |
+| shoot middle island |              2 |                28 |        260 |
+| shoot large island  |              3 |                44 |        420 |
 
 ### A flak shell bursts where the plane was when it was fired: do not stay there
 
@@ -775,10 +849,10 @@ Each ends with a bigger aeroplane. The maps show where its guns sit, tail at the
 
 | given level | then planes to shoot down | when        | then hits the giant takes | then fighters come with it |
 |------------:|--------------------------:|-------------|--------------------------:|----------------------------|
-|           1 |                       100 | giant comes |                        80 | no                         |
-|           2 |                       125 | giant comes |                       130 | no                         |
-|           3 |                       150 | giant comes |                       190 | no                         |
-|           4 |                       175 | giant comes |                       260 | no                         |
-|           5 |                       200 | giant comes |                       340 | yes                        |
-|           6 |                       225 | giant comes |                       430 | yes                        |
-|           7 |                       275 | giant comes |                       560 | yes                        |
+|           1 |                        30 | giant comes |                        80 | no                         |
+|           2 |                        36 | giant comes |                       130 | no                         |
+|           3 |                        42 | giant comes |                       190 | no                         |
+|           4 |                        48 | giant comes |                       260 | no                         |
+|           5 |                        54 | giant comes |                       340 | yes                        |
+|           6 |                        60 | giant comes |                       430 | yes                        |
+|           7 |                        72 | giant comes |                       560 | yes                        |

@@ -120,7 +120,7 @@ A far foe is small and quick to miss, so it pays most. A whole swirl pays better
 - wait 2.5
 - then settled foes = 8
 
-### A whole swirl shot on its way pays five hundred, and more for each in a row up to four
+### A whole swirl shot on its way pays five hundred, and more for each in a row up to eight
 
 | given whole swirls in a row | when shoot whole swirl | then score |
 |----------------------------:|-----------------------:|-----------:|
@@ -128,8 +128,9 @@ A far foe is small and quick to miss, so it pays most. A whole swirl pays better
 |                           1 |                    0.5 |       1800 |
 |                           2 |                    0.5 |       3100 |
 |                           3 |                    0.5 |       4400 |
-|                           4 |                    0.5 |       5200 |
-|                           9 |                    0.5 |       5200 |
+|                           4 |                    0.5 |       5700 |
+|                           7 |                    0.5 |       9600 |
+|                           9 |                    0.5 |      10400 |
 
 ### The run multiplies every foe too
 
@@ -139,7 +140,8 @@ A far foe is small and quick to miss, so it pays most. A whole swirl pays better
 |                           2 |            0.5 |        200 |
 |                           3 |            0.5 |        300 |
 |                           4 |            0.5 |        400 |
-|                           9 |            0.5 |        400 |
+|                           8 |            0.5 |        800 |
+|                           9 |            0.5 |        800 |
 
 ### Every third whole swirl in a row brings a shooting star
 

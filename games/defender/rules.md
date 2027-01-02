@@ -97,7 +97,7 @@ The top rows pay most, later waves more, and a run of hits without a miss multip
 |          4 | shoot squid |        120 |
 |          7 | shoot squid |        210 |
 
-### Every three hits without a miss are worth one more time, up to eight
+### Every three hits without a miss are worth one more time, up to twelve
 
 | given hits in a row | when          | then score |
 |--------------------:|---------------|-----------:|
@@ -107,7 +107,8 @@ The top rows pay most, later waves more, and a run of hits without a miss multip
 |                   6 | shoot octopus |         30 |
 |                  20 | shoot octopus |         70 |
 |                  21 | shoot octopus |         80 |
-|                  60 | shoot octopus |         80 |
+|                  33 | shoot octopus |        120 |
+|                  60 | shoot octopus |        120 |
 
 ### Every tenth hit in a row loads a lance
 
